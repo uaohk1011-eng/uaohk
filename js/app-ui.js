@@ -145,7 +145,6 @@
                 if (window.parent && window.parent !== window) {
                     const targetOrigin = resolveAllowedParentOrigin();
                     window.parent.postMessage(payload, targetOrigin);
-                    // 若指定 origin 與宿主實際網域有細微差異（如 file:// 或代理網域），補發 '*' 確保宿主能收到通知
                     if (targetOrigin !== '*') {
                         window.parent.postMessage(payload, '*');
                     }
@@ -377,6 +376,10 @@
             localStorage.setItem(ZONE_MAP[name].key(), String(next));
             applyZoneAccordionState(name, next);
             if (name === 'dataSuite') syncDataSuiteHeaderSummary();
+            if (name === 'ledger') {
+                if (!next) dayTileOpenedLedgerDay = null;
+                syncLedgerDayChipsUI();
+            }
         }
 
         function toggleEmergencyRescueAccordion(force = null) {
@@ -544,9 +547,25 @@
 
             document.getElementById('expName').value = '';
             document.getElementById('expAmount').value = '';
-            expandedDayGroups.add(dayLabel); expandedLedgerCategories.add(newItem.category);
+
+            // 切到該筆天數篩選、自動展開外層流水帳、並只開啟當天的該類別
+            const filterDaySel = document.getElementById('filterDaySelect');
+            if (filterDaySel) filterDaySel.value = dayLabel;
+            document.querySelectorAll('#ledgerDayChipStrip .ledger-day-chip').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.day === dayLabel);
+            });
+            expandedGroupsBeforeSingleDay = null;
+
+            localStorage.setItem(SK.ledgerOpen, 'true');
+            applyZoneAccordionState('ledger', true);
+
+            expandedDayGroups.clear();
+            expandedDayGroups.add(dayLabel);
+            expandedLedgerCategories.clear();
+            expandedLedgerCategories.add(newItem.category || '其他');
+
             toggleZoneAccordion('addForm', false);
-            updateCalculations();
+            updateCalculations(false);
             showCopyToast(`<i class="fas fa-check-circle text-success me-1"></i> 已新增：${escapeHtmlAttr(newItem.name)} (${formatItemCurrencyAmount(newItem.currency, newItem.amount)})`, 2200);
         }
 
@@ -590,7 +609,6 @@
             if (!sid) return;
             const isCurrentlyOpen = editingExpenseIds.has(sid);
             if (isCurrentlyOpen) {
-                // 按「收合」僅關閉編輯面板並捨棄未按「儲存」的暫存修改，不會寫入本機也不會上載雲端
                 const wasDirty = dirtyEditingExpenseIds.has(sid);
                 discardExpenseEditDraft(sid);
                 updateCalculations(false);
@@ -624,7 +642,6 @@
             const isNowPrivate = isPurePrivateExpense(updatedItem);
             const alreadySyncedToCloud = Boolean(prevItem?.cloudSynced && prevItem?.cloudId);
 
-            // 情況 1：原本已經真正上過雲端的紀錄 -> 維持已上雲身分，走正常增量同步
             if (!wasLocalOnlyPrivate && alreadySyncedToCloud) {
                 updatedItem.cloudSynced = true;
                 updatedItem.cloudId = String(prevItem.cloudId);
@@ -634,7 +651,6 @@
                 return;
             }
 
-            // 情況 2：原本是僅本機個人帳，且修改後不再符合「付款人 === 唯一分擔人」 -> 排入上傳，但先不假裝已上雲（等真正寫入成功再標記）
             if (wasLocalOnlyPrivate && !isNowPrivate) {
                 const nowIso = updatedItem.updatedAt || new Date().toISOString();
                 updatedItem.cloudSynced = Boolean(prevItem?.cloudSynced && prevItem?.cloudId);
@@ -647,7 +663,6 @@
                 return;
             }
 
-            // 情況 3：尚未上過雲端的公帳（例如離線建檔再離線修改） -> 排入上傳，維持 cloudSynced: false 等真正上雲成功
             if (!isNowPrivate) {
                 updatedItem.cloudSynced = false;
                 records[idx] = updatedItem;
@@ -657,7 +672,6 @@
                 return;
             }
 
-            // 情況 4：單人分攤情況：若已開啟個人帳同步則排入上傳；否則留在本機
             if (shouldUploadPrivateExpenses()) {
                 unmarkExpensesDeleted([itemId]);
                 clearPendingCloudDeleteIds([itemId]);
@@ -690,7 +704,6 @@
         function mutateExpenseItem(id, mutator, logDetail, skipListRerender = false) {
             const sid = String(id || '').trim();
             if (!sid) return false;
-            // 編輯面板展開期間：僅修改記憶體內的暫存草稿，不寫入 localStorage 也不觸發雲端同步，直到按下「儲存」
             if (editingExpenseIds.has(sid)) {
                 const draft = getEditingDraftItem(sid);
                 if (!draft) return false;
@@ -830,7 +843,6 @@
 
             discardExpenseEditDraft(targetId);
 
-            // 先從帳本畫面暫時移除，但墓碑、保險箱刪除與雲端同步皆延後至 2 秒後正式執行
             localStorage.setItem(SK.expenses, JSON.stringify(records.filter(x => String(x.id) !== targetId)));
             updateCalculations();
 
@@ -878,7 +890,6 @@
             const sid = String(id || '').trim();
             const draft = editingDraftSnapshots.get(sid);
 
-            // 先讀取目前正在編輯的卡片輸入框最新值（防止使用者輸入後直接按儲存而尚未觸發 change 事件）
             const cardEl = Array.from(document.querySelectorAll('.expense-item-card')).find(el => el.dataset.itemId === sid) || null;
             if (draft && cardEl) {
                 const nameInp = cardEl.querySelector('[data-exp-change="field"][data-field="name"]');
@@ -910,7 +921,9 @@
                 return;
             }
 
-            expandedDayGroups.add(nextItem.dayLabel); expandedLedgerCategories.add(nextItem.category || '其他');
+            expandedDayGroups.add(nextItem.dayLabel);
+            expandedLedgerCategories.clear();
+            expandedLedgerCategories.add(nextItem.category || '其他');
 
             const diff = formatExpenseDiffSummary(prevItem, nextItem);
             if (!diff) {
@@ -960,7 +973,6 @@
                     dayMetaList.map(d => `<option value="${escapeHtmlAttr(d.dayLabel)}" ${item.dayLabel === d.dayLabel ? 'selected' : ''}>${escapeHtmlAttr(d.dayLabel)} (${escapeHtmlAttr(d.date)})</option>`).join('');
                 const payers = item.payer && !ALL_MEMBERS.includes(item.payer) ? [...ALL_MEMBERS, item.payer] : ALL_MEMBERS;
                 const payerOpts = payers.map(m => `<option value="${escapeHtmlAttr(m)}" ${item.payer === m ? 'selected' : ''}>${escapeHtmlAttr(m)}</option>`).join('');
-                const escId = escapeHtmlAttr(itemIdStr);
                 const catBtns = DEFAULT_CATEGORIES.map(c => `<button type="button" class="category-toggle-btn ${(item.category || DEFAULT_CATEGORIES[0]) === c ? 'active' : ''}" data-exp-action="set-cat" data-category="${escapeHtmlAttr(c)}">${escapeHtmlAttr(c)}</button>`).join('');
                 const members = [...ALL_MEMBERS, ...splitWith.filter(m => !ALL_MEMBERS.includes(m))];
                 const splitBtns = members.map(m => `<button type="button" class="split-member-btn ${splitWith.includes(m) ? 'active' : ''}" data-exp-action="toggle-member" data-member="${escapeHtmlAttr(m)}">${escapeHtmlAttr(m)}</button>`).join('');
@@ -1129,7 +1141,8 @@
         }
 
         function toggleDayGroup(dayLabel) {
-            expandedDayGroups.has(dayLabel) ? expandedDayGroups.delete(dayLabel) : expandedDayGroups.add(dayLabel); expandedLedgerCategories.add(newItem.category);
+            if (expandedDayGroups.has(dayLabel)) expandedDayGroups.delete(dayLabel);
+            else expandedDayGroups.add(dayLabel);
             updateCalculations(false);
         }
 
@@ -1141,13 +1154,69 @@
             updateCalculations(false);
         }
 
-        function selectLedgerDayChip(dayVal) {
-            const sel = document.getElementById('filterDaySelect');
-            if (sel) sel.value = dayVal;
+        let dayTileOpenedLedgerDay = null;
+
+        function syncLedgerDayChipsUI() {
+            const ledgerOpen = isZoneExpanded('ledger');
+            const curDay = ledgerOpen ? (document.getElementById('filterDaySelect')?.value || 'ALL') : null;
             document.querySelectorAll('#ledgerDayChipStrip .ledger-day-chip').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.day === dayVal);
+                btn.classList.toggle('active', Boolean(curDay) && btn.dataset.day === curDay);
             });
+        }
+
+        function selectLedgerDayChip(dayVal) {
+            const targetDay = String(dayVal || 'ALL');
+            const sel = document.getElementById('filterDaySelect');
+            const wasOpen = isZoneExpanded('ledger');
+            const prevDay = sel?.value || 'ALL';
+
+            if (targetDay === 'ALL') {
+                if (wasOpen && prevDay === 'ALL') {
+                    // 展開且已在「全部」時再按一次「全部」：收合整個流水帳
+                    dayTileOpenedLedgerDay = null;
+                    if (expandedGroupsBeforeSingleDay !== null) {
+                        expandedDayGroups.clear();
+                        expandedGroupsBeforeSingleDay.forEach(g => expandedDayGroups.add(g));
+                        expandedGroupsBeforeSingleDay = null;
+                    }
+                    toggleZoneAccordion('ledger', false);
+                    updateCalculations(false);
+                    syncLedgerDayChipsUI();
+                    return;
+                }
+                dayTileOpenedLedgerDay = null;
+                if (sel) sel.value = 'ALL';
+                if (!wasOpen) {
+                    toggleZoneAccordion('ledger', true);
+                }
+                onFilterChange();
+                syncLedgerDayChipsUI();
+                return;
+            }
+
+            if (wasOpen && prevDay === targetDay) {
+                // 再點一次同一天：收合整個流水帳並切回全部
+                dayTileOpenedLedgerDay = null;
+                if (sel) sel.value = 'ALL';
+                if (expandedGroupsBeforeSingleDay !== null) {
+                    expandedDayGroups.clear();
+                    expandedGroupsBeforeSingleDay.forEach(g => expandedDayGroups.add(g));
+                    expandedGroupsBeforeSingleDay = null;
+                }
+                toggleZoneAccordion('ledger', false);
+                updateCalculations(false);
+                syncLedgerDayChipsUI();
+                return;
+            }
+
+            // 收合狀態或切換到不同天：展開流水帳、篩選該天並展開當天資料
+            dayTileOpenedLedgerDay = targetDay;
+            if (sel) sel.value = targetDay;
+            if (!wasOpen) {
+                toggleZoneAccordion('ledger', true);
+            }
             onFilterChange();
+            syncLedgerDayChipsUI();
         }
 
         let expandedGroupsBeforeSingleDay = null;
@@ -1197,6 +1266,16 @@
             const records = getExpenses();
             const countPill = document.getElementById('ledgerHeaderCountPill');
             if (countPill) countPill.textContent = `${records.length} 筆`;
+            const dayChipStripEl = document.getElementById('ledgerDayChipStrip');
+            if (dayChipStripEl && typeof dayMetaList !== 'undefined') {
+                dayMetaList.forEach(d => {
+                    const btn = dayChipStripEl.querySelector(`.ledger-day-chip[data-day="${CSS.escape(String(d.dayLabel || ''))}"]`);
+                    const subEl = btn?.querySelector('.ledger-day-tile-sub');
+                    if (subEl) {
+                        subEl.textContent = d.date || '';
+                    }
+                });
+            }
 
             let ovBase = 0, ovForeign = 0, grandTotal = 0;
             const catBaseMap = {};
@@ -1635,7 +1714,6 @@
             reader.readAsText(file, 'utf-8');
         }
 
-        // 共用本機重置執行邏輯（合併 clearLocalLedgerKeepVault 與 handleResetAction 的重複實作）
         function executeLocalReset(resetRate = false) {
             flushAllPendingDeletesImmediately();
             const cur = getExpenses();
@@ -2025,7 +2103,6 @@
             const hasForeign = document.getElementById('cfgEnableForeignCurrency').checked;
             const nextForeignCurr = hasForeign ? String(document.getElementById('cfgForeignCurrency').value || '').trim().toUpperCase() : '';
             const nextBaseCurr = String(document.getElementById('cfgBaseCurrency').value || '').trim().toUpperCase() || BASE_CURR;
-            // 若即將更換外幣代碼或關閉雙幣別，先把目前輸入框匯率凍結寫入尚未記錄歷史匯率的舊外幣帳單
             if (HAS_FOREIGN_CURR && FOREIGN_CURR && (!hasForeign || nextForeignCurr !== FOREIGN_CURR || nextBaseCurr !== BASE_CURR)) {
                 const activeRateBeforeSwitch = parseFloat(document.getElementById('rateForeign100')?.value) || DEFAULT_RATE;
                 if (activeRateBeforeSwitch > 0) {
@@ -2112,9 +2189,7 @@
             document.getElementById('expCategoryToggle').innerHTML = DEFAULT_CATEGORIES.map((c, idx) => `<button type="button" class="category-toggle-btn ${idx === 0 ? 'active' : ''}" data-category="${escapeHtmlAttr(c)}" onclick="selectFormCategory(this.dataset.category)">${escapeHtmlAttr(c)}</button>`).join('');
             document.getElementById('expCategory').value = DEFAULT_CATEGORIES[0];
 
-            const splitEl = document.getElementById('expSplitToggle');
-            splitEl.classList.toggle('has-long-names', ALL_MEMBERS.some(m => Array.from(String(m || '')).length > 4));
-            splitEl.innerHTML = ALL_MEMBERS.map(m => `<button type="button" class="split-member-btn" data-member="${escapeHtmlAttr(m)}" onclick="toggleFormSplitMember(this.dataset.member)">${escapeHtmlAttr(m)}</button>`).join('');
+            document.getElementById('expSplitToggle').innerHTML = ALL_MEMBERS.map(m => `<button type="button" class="split-member-btn" data-member="${escapeHtmlAttr(m)}" onclick="toggleFormSplitMember(this.dataset.member)">${escapeHtmlAttr(m)}</button>`).join('');
             formSplitMembers = computeDefaultFormSplitMembers();
             syncFormSplitButtonsUI();
 
@@ -2125,13 +2200,13 @@
             document.getElementById('filterDaySelect').innerHTML = `<option value="ALL">全部天數</option>` + dayMetaList.map(d => `<option value="${escapeHtmlAttr(d.dayLabel)}">${escapeHtmlAttr(d.dayLabel)} (${escapeHtmlAttr(d.date)})</option>`).join('');
             const dayChipStrip = document.getElementById('ledgerDayChipStrip');
             if (dayChipStrip) {
-                const curDay = document.getElementById('filterDaySelect')?.value || 'ALL';
-                dayChipStrip.innerHTML = `<button type="button" class="ledger-day-chip ${curDay === 'ALL' ? 'active' : ''}" data-day="ALL" onclick="selectLedgerDayChip('ALL')"><span class="ledger-day-tile-main">全部</span><span class="ledger-day-tile-sub">全程</span></button>` +
+                dayChipStrip.innerHTML = `<button type="button" class="ledger-day-chip" data-day="ALL" onclick="selectLedgerDayChip('ALL')"><span class="ledger-day-tile-main">全部</span><span class="ledger-day-tile-sub">全程</span></button>` +
                     dayMetaList.map(d => {
                         const mainTxt = escapeHtmlAttr(d.dayLabel || '');
                         const subTxt = escapeHtmlAttr(d.date || '');
-                        return `<button type="button" class="ledger-day-chip ${curDay === d.dayLabel ? 'active' : ''}" data-day="${escapeHtmlAttr(d.dayLabel)}" onclick="selectLedgerDayChip('${escapeHtmlAttr(d.dayLabel)}')"><span class="ledger-day-tile-main">${mainTxt}</span><span class="ledger-day-tile-sub">${subTxt}</span></button>`;
+                        return `<button type="button" class="ledger-day-chip" data-day="${escapeHtmlAttr(d.dayLabel)}" onclick="selectLedgerDayChip('${escapeHtmlAttr(d.dayLabel)}')"><span class="ledger-day-tile-main">${mainTxt}</span><span class="ledger-day-tile-sub">${subTxt}</span></button>`;
                     }).join('');
+                syncLedgerDayChipsUI();
             }
             document.getElementById('filterPayerSelect').innerHTML = `<option value="ALL">全部付款人</option>` + ALL_MEMBERS.map(m => `<option value="${escapeHtmlAttr(m)}">${escapeHtmlAttr(m)}</option>`).join('');
             const ovSel = document.getElementById('overviewMemberSelect');
@@ -2149,7 +2224,6 @@
             syncPrivatePrefToggleUI();
 
             if (deferHeavyWork) {
-                // 首屏先渲染總覽與分帳結算，若流水帳預設收合則延後組裝清單卡片
                 updateCalculations(!ledgerExpanded);
                 syncDataSuiteHeaderSummary();
                 setTimeout(() => {
@@ -2270,9 +2344,7 @@
                 if (document.visibilityState !== 'visible') return false;
                 if (!getGasSyncUrl() || !isCloudAutoSyncEnabled() || isBrowserOffline()) return false;
                 if (isProtectedHoldRequired() || isApplyingCloudData) return false;
-                // 正在編輯任何開支卡片時不執行
                 if (typeof editingExpenseIds !== 'undefined' && editingExpenseIds.size > 0) return false;
-                // 位於「行程設定」分頁時不執行
                 if (document.getElementById('tab-settings')?.classList.contains('active')) return false;
                 return true;
             }
@@ -2302,7 +2374,6 @@
                     return;
                 }
 
-                // 主動按下右上角重新整理時，解除待機保護
                 if (isCloudAutoSyncEnabled() && (isSyncHeldUntilAction() || isProtectedHoldRequired())) {
                     clearAllGuardFlags();
                 }
@@ -2323,7 +2394,6 @@
                 }
             };
 
-            // 切回分頁自動同步（30 秒冷卻）
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState !== 'visible') return;
                 const now = Date.now();
@@ -2331,7 +2401,6 @@
                 runSilentBackgroundSync('visibility');
             });
 
-            // 120 秒背景定時輪詢（含安全條件）
             setInterval(() => {
                 if (!canRunSilentBackgroundSync()) return;
                 runSilentBackgroundSync('poll');
@@ -2345,7 +2414,6 @@
                 } else if (isBrowserOffline()) {
                     updateCloudSyncBadge(hasPendingLocalMutations() ? '離線待同步' : '離線中', 'secondary');
                 } else {
-                    // 讓首屏畫面先完成繪製，再於背景自動執行雲端讀取或補傳
                     setTimeout(() => {
                         if (!getGasSyncUrl() || !isCloudAutoSyncEnabled() || isBrowserOffline()) return;
                         if (isProtectedHoldRequired()) return;
@@ -2379,7 +2447,6 @@
         return [...configured, ...extra];
     }
 
-    // 方案 B：mode = 'summary'（預設總覽） | 'expand_all'（展開全部細項） | 'custom'（依勾選類別展開）
     const activeDayCategoryFilters = new Map();
 
     function getDayCategoryFilterState(dayKey) {
@@ -2522,8 +2589,8 @@
         const cardHtml = renderExpenseCardHtml(item, rate100, isOrphan);
         const id = escapeHtmlAttr(item.id);
         return `<div class="swipe-card-container ${activeSwipedCardId === item.id ? 'is-swiped' : ''}" data-swipe-id="${id}">
-            <button type="button" class="swipe-delete-action" aria-label="刪除此筆紀錄" title="左滑刪除" onclick="handleSwipeDelete('${id}')">
-                <i class="fas fa-trash-alt"></i>
+            <button type="button" class="swipe-delete-action" aria-label="刪除此筆紀錄" onclick="handleSwipeDelete('${id}')">
+                <i class="fas fa-trash-alt"></i>刪除
             </button>
             <div class="swipe-card-track">${cardHtml}</div>
         </div>`;
