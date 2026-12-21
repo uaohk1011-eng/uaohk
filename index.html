@@ -98,59 +98,133 @@
     <!-- ================= 記帳主畫面 ================= -->
     <div id="tab-accounting" class="main-tab-content active">
         <div class="container-custom">
-            <!-- 1. 開支總覽（方案 A：深岩藍主卡常駐五色比例條 + 下方獨立可展開明細 + 快速新增 Modal） -->
-            <div class="accounting-zone p-0 overflow-hidden bg-transparent border-0 shadow-none">
-                <div class="d-flex justify-content-between align-items-center gap-2 mb-2 px-1">
-                    <div class="accounting-title mb-0"><i class="fas fa-calculator me-2"></i>開支總覽</div>
+            <!-- 1. 開支總覽 + 內嵌收合記帳表格 -->
+            <div class="accounting-zone overview-hero-zone">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                    <div class="accounting-title mb-0"><i class="fas fa-wallet me-2"></i>開支總覽</div>
                     <span class="badge bg-secondary-subtle text-dark border flex-shrink-0 d-none" id="cloudSyncStatusBadge" style="font-size: 0.74rem;"></span>
                 </div>
-                <div class="overview-hero-card">
-                    <div class="overview-hero-top">
-                        <div class="overview-hero-operator">
-                            <i class="fas fa-user-circle"></i>
-                            <span>操作者：</span>
-                            <select id="currentOperatorSelect" class="hero-operator-select" aria-label="選擇目前操作者" onchange="setCurrentOperatorName(this.value)"></select>
-                        </div>
-                        <div class="overview-segmented overview-segmented-hero" id="overviewModeToggle">
+                <div class="overview-summary-surface text-center">
+                    <div class="overview-mode-bar">
+                        <div class="overview-segmented" id="overviewModeToggle">
                             <button type="button" class="overview-seg-btn active" data-mode="all" onclick="setOverviewMode('all')">總開支</button>
                             <button type="button" class="overview-seg-btn" data-mode="group" onclick="setOverviewMode('group')">團體</button>
                             <button type="button" class="overview-seg-btn" data-mode="personal" onclick="setOverviewMode('personal')">個人</button>
                         </div>
-                    </div>
-                    <div id="overviewMemberWrap" class="overview-member-pill mt-2" style="display: none;">
-                        <span class="overview-member-tag"><i class="fas fa-user me-1"></i>檢視成員</span>
-                        <select id="overviewMemberSelect" class="overview-member-select" aria-label="選擇個人檢視成員" onchange="setOverviewMember(this.value)"></select>
-                    </div>
-                    <div class="overview-hero-main">
-                        <div class="overview-hero-left">
-                            <div class="overview-hero-label" id="overviewTotalLabel">總開支折合 (HKD)</div>
-                            <div class="overview-hero-amount num-tabular" id="grandTotalBase">HKD $0.00</div>
-                            <div class="overview-hero-meta num-tabular" id="overviewHeroMeta">
-                                <span id="overviewCountAvgText">0 筆開支 · 平均每日 $0</span>
-                                <span class="overview-hero-subcurr">
-                                    <span><span id="baseCurrencyLabel1">HKD</span>: <b id="subTotalBase">$0.00</b></span>
-                                    <span id="foreignSubtotalWrap">· <span id="foreignCurrencyLabel1">JPY</span>: <b id="subTotalForeign">¥0</b></span>
-                                </span>
-                            </div>
+                        <div id="overviewMemberWrap" class="overview-member-pill" style="display: none;">
+                            <span class="overview-member-tag"><i class="fas fa-user me-1"></i>檢視成員</span>
+                            <select id="overviewMemberSelect" class="overview-member-select" aria-label="選擇個人檢視成員" onchange="setOverviewMember(this.value)"></select>
                         </div>
-                        <button type="button" class="btn-hero-add" onclick="openQuickAddExpenseModal()">
-                            <i class="fas fa-plus"></i><span>新增開支</span>
-                        </button>
                     </div>
-                    <div id="personalSplitRatioBox" class="overview-hero-extra num-tabular" style="display: none;">
-                        <div class="d-flex flex-wrap justify-content-between gap-2">
-                            <span>私人消費: <b id="ovPersonalOnlyAmt">$0.00</b> <span id="ovPersonalOnlyPct">(0%)</span></span>
-                            <span>團體分攤: <b id="ovPersonalGroupAmt">$0.00</b> <span id="ovPersonalGroupPct">(0%)</span></span>
+                    <div class="overview-total-label" id="overviewTotalLabel">總開支折合 (HKD)</div>
+                    <div class="overview-grand-amount num-tabular" id="grandTotalBase">HKD $0.00</div>
+                    <div class="overview-subtotals d-flex flex-wrap justify-content-around gap-2 num-tabular">
+                        <span><span id="baseCurrencyLabel1">HKD</span> 支出: <b id="subTotalBase">$0.00</b></span>
+                        <span id="foreignSubtotalWrap"><span id="foreignCurrencyLabel1">JPY</span> 支出: <b id="subTotalForeign">¥0</b></span>
+                    </div>
+                    <div id="personalSplitRatioBox" class="mt-2 pt-2 border-top num-tabular" style="display: none; font-size: 0.84rem;">
+                        <div class="d-flex flex-wrap justify-content-around gap-2 text-secondary">
+                            <span><i class="fas fa-user text-primary me-1"></i>私人消費: <b class="text-primary" id="ovPersonalOnlyAmt">$0.00</b> <span class="text-muted" id="ovPersonalOnlyPct">(0%)</span></span>
+                            <span><i class="fas fa-users text-teal me-1" style="color:var(--teal);"></i>團體分攤: <b class="text-dark" id="ovPersonalGroupAmt">$0.00</b> <span class="text-muted" id="ovPersonalGroupPct">(0%)</span></span>
                         </div>
-                        <div id="ovPersonalNote" style="font-size:0.7rem;opacity:0.8;margin-top:2px;">※ 依分攤份數計算（含自付與他人代墊給您的項目，不含您幫他人代墊的項目）</div>
+                        <div id="ovPersonalNote" class="text-muted mt-1" style="font-size:0.72rem;">※ 依分攤份數計算（含自付與他人代墊給您的項目，不含您幫他人代墊的項目）</div>
                     </div>
-                    <div id="groupAvgSplitBox" class="overview-hero-extra num-tabular" style="display: none;">
-                        <span>各人平均總開支: <b id="ovGroupAvgPerPersonAmt">$0.00</b></span>
+                    <div id="groupAvgSplitBox" class="mt-2 pt-2 border-top num-tabular" style="display: none; font-size: 0.84rem;">
+                        <div class="d-flex justify-content-center text-secondary">
+                            <span><i class="fas fa-user-friends text-primary me-1"></i>各人平均總開支: <b class="text-primary" id="ovGroupAvgPerPersonAmt">$0.00</b></span>
+                        </div>
                     </div>
-                    <div class="overview-ratio-track" id="overviewCategoryBar" aria-label="類別比例條"></div>
-                    <div class="overview-legend-row" id="overviewCategoryLegend"></div>
+                    <div class="category-breakdown-box" id="categoryBreakdownBox"></div>
                 </div>
-                <div class="category-breakdown-box mt-2 px-1" id="categoryBreakdownBox"></div>
+
+                <!-- 內嵌可收合記帳表格 -->
+                <div class="overview-add-drawer" id="addFormZoneCard">
+                    <div class="overview-add-bar">
+                        <button type="button" class="overview-add-toggle" id="addFormZoneToggleBtn" aria-expanded="false" onclick="toggleZoneAccordion('addForm')">
+                            <span class="overview-add-toggle-left">
+                                <span class="overview-add-plus"><i class="fas fa-plus"></i></span>
+                                <span class="overview-add-label">記一筆開支</span>
+                            </span>
+                            <span class="collapsible-zone-status">
+                                <span id="addFormZoneExpandHint">已收合</span>
+                                <i class="fas fa-chevron-down collapse-chevron" id="addFormZoneChevron"></i>
+                            </span>
+                        </button>
+                        <div class="operator-inline-pill" title="選擇目前操作者（我是誰）" onclick="event.stopPropagation();">
+                            <span class="operator-inline-label"><i class="fas fa-user-edit me-1"></i><span class="operator-inline-label-text">操作者</span></span>
+                            <select id="currentOperatorSelect" class="operator-identity-select" aria-label="選擇目前操作者" onchange="setCurrentOperatorName(this.value)"></select>
+                        </div>
+                    </div>
+                    <div class="collapsible-zone-body overview-add-body" id="addFormZoneCollapsibleBody">
+                        <form id="expenseForm" onsubmit="addExpense(event)">
+                            <div class="row g-2">
+                                <div class="col-12">
+                                    <div class="row g-2 align-items-center mb-1" id="exchangeRateRow">
+                                        <div class="col-12">
+                                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                                <label class="form-label small text-muted mb-0" id="exchangeRateLabel">100 外幣兌換結算幣別匯率：</label>
+                                                <span class="small text-muted" id="rateLiveTimestamp" style="font-size: 0.72rem;"></span>
+                                            </div>
+                                            <div class="input-group input-group-sm">
+                                                <span class="input-group-text" id="ratePrefixText">100 JPY =</span>
+                                                <input type="number" id="rateForeign100" inputmode="decimal" class="form-control fw-bold text-primary" value="5.10" step="0.01" onchange="updateCalculations()">
+                                                <span class="input-group-text" id="rateSuffixText">HKD</span>
+                                                <button type="button" class="btn btn-outline-primary btn-rate-refresh" id="btnRefreshMainRate" onclick="fetchLiveExchangeRate('main')" title="取得最新即時匯率">
+                                                    <i class="fas fa-sync-alt" id="iconRefreshMainRate"></i><span>即時匯率</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label small text-muted mb-1">日期天數</label>
+                                    <select id="expDate" class="form-select form-select-sm" required></select>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label small text-muted mb-1">付款人</label>
+                                    <select id="expPayer" class="form-select form-select-sm fw-bold text-primary" onchange="onFormPayerChange(this.value)"></select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small text-muted mb-1">類別</label>
+                                    <input type="hidden" id="expCategory" value="交通">
+                                    <div class="category-toggle-group" id="expCategoryToggle"></div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="d-flex justify-content-between align-items-center mb-1 gap-2">
+                                        <label class="form-label small text-muted mb-0" id="expSplitLabel">分攤成員</label>
+                                        <div class="split-quick-actions">
+                                            <button type="button" class="split-quick-pill" onclick="setFormSplitPreset('all')">全員</button>
+                                            <button type="button" class="split-quick-pill" onclick="setFormSplitPreset('payer')">僅付款人</button>
+                                        </div>
+                                    </div>
+                                    <div class="split-members-group" id="expSplitToggle"></div>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small text-muted mb-1">消費項目名稱</label>
+                                    <input type="text" id="expName" class="form-control form-control-sm" placeholder="例如：交通卡增值、景點門票、晚餐">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small text-muted mb-1">幣別與金額</label>
+                                    <div class="row g-2 align-items-center">
+                                        <div class="col-5">
+                                            <input type="hidden" id="expCurrency" value="JPY">
+                                            <div class="type-toggle-group" id="expCurrencyToggle"></div>
+                                        </div>
+                                        <div class="col-7">
+                                            <div class="input-group input-group-sm flex-nowrap">
+                                                <input type="number" id="expAmount" inputmode="decimal" class="form-control form-control-sm fw-bold" placeholder="0" step="0.01" style="min-width: 0;" required>
+                                                <button type="button" class="btn btn-outline-secondary" id="btnOpenCalc" title="開啟計算機" aria-label="開啟計算機"><i class="fas fa-calculator"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 mt-3">
+                                    <button type="submit" class="btn btn-primary w-100 fw-bold form-submit-tactile"><i class="fas fa-plus me-1"></i>新增開支紀錄</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
             </div>
 
             <!-- 3. 歷史消費流水帳 -->
@@ -495,6 +569,10 @@
     <button id="backToTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到最上方"><i class="fas fa-chevron-up"></i></button>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config-and-state.js"></script>
+    <script src="js/sync-gas.js"></script>
+    <script src="js/vault.js"></script>
+    <script src="js/app-ui.js"></script>
 
     <!-- 內建安全算式計算機 Modal -->
     <div class="modal fade" id="amountCalcModal" tabindex="-1" aria-hidden="true">
@@ -538,93 +616,7 @@
       </div>
     </div>
 
-
-    <!-- 快速新增開支 Modal -->
-    <div class="modal fade" id="quickAddExpenseModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content border-0 shadow-lg" style="border-radius: 18px;">
-                <div class="modal-header pb-2">
-                    <h6 class="modal-title fw-bold"><i class="fas fa-plus-circle text-primary me-2"></i>新增消費紀錄</h6>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
-                </div>
-                <div class="modal-body pt-2">
-                    <form id="expenseForm" onsubmit="handleQuickAddExpenseSubmit(event)">
-                        <div class="row g-2">
-                            <div class="col-12">
-                                <div class="row g-2 align-items-center mb-1" id="exchangeRateRow">
-                                    <div class="col-12">
-                                        <div class="d-flex justify-content-between align-items-center mb-1">
-                                            <label class="form-label small text-muted mb-0" id="exchangeRateLabel">100 外幣兌換結算幣別匯率：</label>
-                                            <span class="small text-muted" id="rateLiveTimestamp" style="font-size: 0.72rem;"></span>
-                                        </div>
-                                        <div class="input-group input-group-sm">
-                                            <span class="input-group-text" id="ratePrefixText">100 JPY =</span>
-                                            <input type="number" id="rateForeign100" inputmode="decimal" class="form-control fw-bold text-primary" value="5.10" step="0.01" onchange="updateCalculations()">
-                                            <span class="input-group-text" id="rateSuffixText">HKD</span>
-                                            <button type="button" class="btn btn-outline-primary btn-rate-refresh" id="btnRefreshMainRate" onclick="fetchLiveExchangeRate('main')" title="取得最新即時匯率">
-                                                <i class="fas fa-sync-alt" id="iconRefreshMainRate"></i><span>即時匯率</span>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <label class="form-label small text-muted mb-1">日期天數</label>
-                                <select id="expDate" class="form-select form-select-sm" required></select>
-                            </div>
-                            <div class="col-6">
-                                <label class="form-label small text-muted mb-1">付款人</label>
-                                <select id="expPayer" class="form-select form-select-sm fw-bold text-primary" onchange="onFormPayerChange(this.value)"></select>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label small text-muted mb-1">類別</label>
-                                <input type="hidden" id="expCategory" value="交通">
-                                <div class="category-toggle-group" id="expCategoryToggle"></div>
-                            </div>
-                            <div class="col-12">
-                                <div class="d-flex justify-content-between align-items-center mb-1 gap-2">
-                                    <label class="form-label small text-muted mb-0" id="expSplitLabel">分攤成員</label>
-                                    <div class="split-quick-actions">
-                                        <button type="button" class="split-quick-pill" onclick="setFormSplitPreset('all')">全員</button>
-                                        <button type="button" class="split-quick-pill" onclick="setFormSplitPreset('payer')">僅付款人</button>
-                                    </div>
-                                </div>
-                                <div class="split-members-group" id="expSplitToggle"></div>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label small text-muted mb-1">消費項目名稱</label>
-                                <input type="text" id="expName" class="form-control form-control-sm" placeholder="例如：交通卡增值、景點門票、晚餐">
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label small text-muted mb-1">幣別與金額</label>
-                                <div class="row g-2 align-items-center">
-                                    <div class="col-5">
-                                        <input type="hidden" id="expCurrency" value="JPY">
-                                        <div class="type-toggle-group" id="expCurrencyToggle"></div>
-                                    </div>
-                                    <div class="col-7">
-                                        <div class="input-group input-group-sm flex-nowrap">
-                                            <input type="number" id="expAmount" inputmode="decimal" class="form-control form-control-sm fw-bold" placeholder="0" step="0.01" style="min-width: 0;" required>
-                                            <button type="button" class="btn btn-outline-secondary" id="btnOpenCalc" title="開啟計算機" aria-label="開啟計算機"><i class="fas fa-calculator"></i></button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-12 mt-3">
-                                <button type="submit" class="btn btn-primary w-100 fw-bold form-submit-tactile" style="background: linear-gradient(135deg, #2563EB, #1D4ED8); border: none;"><i class="fas fa-plus me-1"></i>新增開支紀錄</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script src="js/config-and-state.js"></script>
-    <script src="js/sync-gas.js"></script>
-    <script src="js/vault.js"></script>
-    <script src="js/app-ui.js"></script>
-
+    
 
 </body>
 </html>
