@@ -27,7 +27,7 @@
             color: var(--ink-secondary); font-size: 15px; line-height: 1.65; padding-bottom: 28px; overflow-x: hidden;
         }
         .num-tabular { font-variant-numeric: tabular-nums; }
-        .container-custom { padding: 14px 13px; max-width: 620px; margin: 0 auto; }
+        .container-custom { padding: 10px 6px; max-width: 780px; margin: 0 auto; }
         .main-tab-content { display: none; padding: 0 !important; }
         .main-tab-content.active { display: block; }
         @keyframes cardReveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
@@ -39,7 +39,7 @@
             box-shadow: 0 8px 22px -8px rgba(15, 23, 42, 0.28); position: sticky; top: 0; z-index: 1020;
             border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
-        .header-inner { max-width: 620px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .header-inner { max-width: 780px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         .header-text { min-width: 0; flex: 1 1 auto; }
         header h1 { font-size: 1.04rem; font-weight: 700; margin: 0; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         header p { font-size: 0.75rem; color: rgba(255, 255, 255, 0.88); margin: 2px 0 0; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
@@ -60,7 +60,7 @@
             animation: spinOnce 0.8s linear infinite;
         }
 
-        .accounting-zone { background: var(--bg-card); border-radius: var(--r-xl); padding: 18px 16px; box-shadow: var(--shadow-card); border: 1px solid var(--line); margin-bottom: 15px; }
+        .accounting-zone { background: var(--bg-card); border-radius: var(--r-xl); padding: 14px 11px; box-shadow: var(--shadow-card); border: 1px solid var(--line); margin-bottom: 12px; }
         .accounting-title { font-size: 1.02rem; font-weight: 700; color: var(--ink-primary); margin-bottom: 13px; border-left: 4px solid var(--accent); padding-left: 10px; }
         .collapsible-zone-card { padding: 0 !important; overflow: hidden; }
         .collapsible-zone-header { width: 100%; background: var(--bg-card); border: none; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; text-align: left; cursor: pointer; }
@@ -70,7 +70,7 @@
         .collapsible-zone-title-group .accounting-title { margin-bottom: 0; }
         .collapsible-zone-count-pill { padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: var(--bg-tint); color: var(--accent-deep); border: 1px solid rgba(37, 99, 235, 0.2); }
         .collapsible-zone-status { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600; color: var(--ink-muted); flex-shrink: 0; }
-        .collapsible-zone-body { display: none; padding: 4px 16px 17px; border-top: 1px solid var(--line); background: var(--bg-card); }
+        .collapsible-zone-body { display: none; padding: 4px 10px 14px; border-top: 1px solid var(--line); background: var(--bg-card); }
         .collapsible-zone-body.open { display: block; animation: cardReveal 0.2s ease; }
 
         /* ================= 3. 表單與按鈕控制項 ================= */
@@ -333,23 +333,24 @@
         }
 
         .operator-inline-pill {
-            display: inline-flex; align-items: center; gap: 5px;
+            display: inline-flex; align-items: center; gap: 4px;
             background: var(--bg-tint); border: 1px solid rgba(37, 99, 235, 0.28);
-            border-radius: 999px; padding: 2px 6px 2px 9px;
-            font-size: 0.74rem; color: var(--accent-deep);
-            max-width: 100%; flex-shrink: 0;
+            border-radius: 999px; padding: 2px 5px 2px 8px;
+            font-size: 0.73rem; color: var(--accent-deep);
+            max-width: 100%; flex-shrink: 0; white-space: nowrap;
         }
-        .operator-inline-label { font-weight: 700; white-space: nowrap; }
+        .operator-inline-label { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
         .operator-identity-select {
             appearance: none; -webkit-appearance: none; border: 1px solid #93C5FD; background: var(--bg-input); color: var(--accent-deep);
-            font-size: 0.74rem; font-weight: 700; padding: 2px 22px 2px 8px; border-radius: 999px; cursor: pointer; outline: none;
-            max-width: 120px; text-overflow: ellipsis;
+            font-size: 0.73rem; font-weight: 700; padding: 2px 20px 2px 7px; border-radius: 999px; cursor: pointer; outline: none;
+            max-width: 106px; text-overflow: ellipsis; white-space: nowrap; flex-shrink: 1;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12'%3E%3Cpath fill='%232563EB' d='M2.5 4.5L6 8l3.5-3.5z'/%3E%3C/svg%3E");
-            background-repeat: no-repeat; background-position: right 7px center;
+            background-repeat: no-repeat; background-position: right 6px center;
         }
-        @media (max-width: 400px) {
+        @media (max-width: 460px) {
             .operator-inline-label-text { display: none; }
-            .operator-inline-pill { padding: 2px 5px 2px 7px; gap: 4px; }
+            .operator-inline-pill { padding: 2px 4px 2px 7px; gap: 3px; }
+            .operator-identity-select { max-width: 92px; }
         }
         .vault-diff-box { margin-top: 4px; padding: 4px 7px; border-radius: 6px; background: var(--bg-elevated); border: 1px dashed var(--line-soft); font-size: 0.7rem; color: var(--ink-secondary); line-height: 1.4; }
 
@@ -713,8 +714,8 @@
     background: linear-gradient(135deg, #0D9488, #0F766E);
 }
 .overview-add-body.collapsible-zone-body {
-    margin-top: 10px;
-    padding: 13px 12px 14px;
+    margin-top: 8px;
+    padding: 11px 8px 12px;
     border-radius: var(--r-lg);
     border: 1px solid var(--line);
     background: var(--bg-card);
