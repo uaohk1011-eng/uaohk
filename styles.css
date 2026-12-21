@@ -81,6 +81,8 @@
         .category-toggle-group { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
         .type-toggle-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .split-members-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+        .split-members-group.has-long-names { display: flex; flex-wrap: wrap; gap: 6px; }
+        .split-members-group.has-long-names .split-member-btn { flex: 1 1 calc(50% - 6px); min-width: 112px; }
         .expense-action-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
         .category-toggle-btn, .type-toggle-btn, .split-member-btn {
@@ -245,16 +247,14 @@
         .swipe-delete-action {
             position: absolute;
             top: 0; right: 0; bottom: 0;
-            width: 78px;
+            width: 68px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #ef4444;
+            background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
             color: #fff;
             border: none;
-            font-size: 0.82rem;
-            font-weight: 700;
-            gap: 4px;
+            font-size: 1rem;
             cursor: pointer;
             z-index: 1;
         }
@@ -581,20 +581,26 @@
         .expense-edit-panel .btn-del-compact {
             flex: 0 0 auto;
             min-height: 30px;
-            padding: 4px 12px;
+            padding: 4px 11px;
             line-height: 1.1;
             border-radius: 9px;
-            border: 1px solid rgba(248, 113, 113, 0.5);
+            border: 1px solid rgba(220, 38, 38, 0.24);
             background: transparent;
-            color: var(--rose);
-            font-size: 0.8rem;
-            font-weight: 700;
+            color: var(--ink-muted);
+            font-size: 0.78rem;
+            font-weight: 600;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 5px;
             cursor: pointer;
             touch-action: manipulation;
+            transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+        }
+        .expense-edit-panel .btn-del-compact:hover {
+            color: var(--rose);
+            border-color: rgba(220, 38, 38, 0.5);
+            background: rgba(220, 38, 38, 0.06);
         }
         .expense-edit-panel .btn-del-compact:active { transform: scale(0.96); }
 /* ================= 美化升級：總覽英雄區、內嵌記帳抽屜與質感微調 ================= */
@@ -848,17 +854,28 @@
 }
 
 .cat-item-with-date {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 0;
 }
-
+.cat-item-with-date .expense-item-card {
+    padding-top: 24px;
+}
 .cat-item-date-pill {
+    position: relative;
+    z-index: 3;
     align-self: flex-start;
-    font-size: 0.68rem;
+    margin-bottom: -19px;
+    margin-left: 10px;
+    font-size: 0.66rem;
     font-weight: 700;
     color: var(--ink-muted);
-    padding-left: 4px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line-soft);
+    border-radius: 6px;
+    padding: 0 6px;
+    line-height: 1.45;
     letter-spacing: 0.02em;
     font-variant-numeric: tabular-nums;
 }
@@ -883,6 +900,8 @@
     margin-bottom: 10px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 92%, transparent 100%);
 }
 .ledger-day-chip-strip::-webkit-scrollbar { display: none; }
 .ledger-day-chip {
@@ -993,4 +1012,14 @@
     letter-spacing: -0.02em;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
+}
+
+
+/* 匯率列降噪 */
+#exchangeRateRow {
+    padding: 5px 9px;
+    border-radius: 12px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line-soft);
+    font-size: 0.8rem;
 }

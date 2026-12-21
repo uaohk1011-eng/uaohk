@@ -2112,7 +2112,9 @@
             document.getElementById('expCategoryToggle').innerHTML = DEFAULT_CATEGORIES.map((c, idx) => `<button type="button" class="category-toggle-btn ${idx === 0 ? 'active' : ''}" data-category="${escapeHtmlAttr(c)}" onclick="selectFormCategory(this.dataset.category)">${escapeHtmlAttr(c)}</button>`).join('');
             document.getElementById('expCategory').value = DEFAULT_CATEGORIES[0];
 
-            document.getElementById('expSplitToggle').innerHTML = ALL_MEMBERS.map(m => `<button type="button" class="split-member-btn" data-member="${escapeHtmlAttr(m)}" onclick="toggleFormSplitMember(this.dataset.member)">${escapeHtmlAttr(m)}</button>`).join('');
+            const splitEl = document.getElementById('expSplitToggle');
+            splitEl.classList.toggle('has-long-names', ALL_MEMBERS.some(m => Array.from(String(m || '')).length > 4));
+            splitEl.innerHTML = ALL_MEMBERS.map(m => `<button type="button" class="split-member-btn" data-member="${escapeHtmlAttr(m)}" onclick="toggleFormSplitMember(this.dataset.member)">${escapeHtmlAttr(m)}</button>`).join('');
             formSplitMembers = computeDefaultFormSplitMembers();
             syncFormSplitButtonsUI();
 
@@ -2520,8 +2522,8 @@
         const cardHtml = renderExpenseCardHtml(item, rate100, isOrphan);
         const id = escapeHtmlAttr(item.id);
         return `<div class="swipe-card-container ${activeSwipedCardId === item.id ? 'is-swiped' : ''}" data-swipe-id="${id}">
-            <button type="button" class="swipe-delete-action" aria-label="刪除此筆紀錄" onclick="handleSwipeDelete('${id}')">
-                <i class="fas fa-trash-alt"></i>刪除
+            <button type="button" class="swipe-delete-action" aria-label="刪除此筆紀錄" title="左滑刪除" onclick="handleSwipeDelete('${id}')">
+                <i class="fas fa-trash-alt"></i>
             </button>
             <div class="swipe-card-track">${cardHtml}</div>
         </div>`;
