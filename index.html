@@ -241,12 +241,14 @@
                         </span>
                     </div>
                 </button>
+                <div class="ledger-day-dock" onclick="event.stopPropagation();">
+                    <select id="filterDaySelect" class="d-none" onchange="onFilterChange()"><option value="ALL">全部天數</option></select>
+                    <div id="ledgerDayChipStrip" class="ledger-day-chip-strip" role="tablist" aria-label="篩選天數">
+                        <button type="button" class="ledger-day-chip active" data-day="ALL" onclick="selectLedgerDayChip('ALL')"><span class="ledger-day-tile-main">全部</span><span class="ledger-day-tile-sub">全程</span></button>
+                    </div>
+                </div>
                 <div class="collapsible-zone-body" id="ledgerZoneCollapsibleBody">
-                    <div class="pt-3 mb-3">
-                        <select id="filterDaySelect" class="d-none" onchange="onFilterChange()"><option value="ALL">全部天數</option></select>
-                        <div id="ledgerDayChipStrip" class="ledger-day-chip-strip" role="tablist" aria-label="篩選天數">
-                            <button type="button" class="ledger-day-chip active" data-day="ALL" onclick="selectLedgerDayChip('ALL')">全部</button>
-                        </div>
+                    <div class="pt-2 mb-3">
                         <div class="ledger-filter-subrow">
                             <select id="filterPayerSelect" class="form-select form-select-sm fw-bold text-dark ledger-filter-select" onchange="onFilterChange()"><option value="ALL">全部付款人</option></select>
                             <select id="filterTypeSelect" class="form-select form-select-sm fw-bold text-dark ledger-filter-select" onchange="onFilterChange()">
