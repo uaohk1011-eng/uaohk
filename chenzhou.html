@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郴州3日遊</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --surface-canvas: #F3F5F9;
+            --surface-card: #FCFDFF;
+            --surface-elevated: #F8FAFC;
+            --surface-tint: #EEF4FF;
+            --ink-primary: #0F172A;
+            --ink-secondary: #1E293B;
+            --ink-muted: #475569;
+            --accent-blue: #2563EB;
+            --accent-blue-deep: #1E40AF;
+            --accent-blue-soft: rgba(37, 99, 235, 0.12);
+            --accent-amber: #D97706;
+            --accent-amber-bg: #FFFBEB;
+            --accent-amber-border: #FCD34D;
+            --accent-amber-ink: #92400E;
+            --accent-teal: #0D9488;
+            --accent-violet: #7C3AED;
+            --accent-rose: #DC2626;
+            --line-hairline: rgba(15, 23, 42, 0.08);
+            --line-soft: #E2E8F0;
+            --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+            --shadow-float: 0 12px 28px -6px rgba(37, 99, 235, 0.28);
+            --radius-xl: 22px;
+            --radius-lg: 18px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+        }
+
+        :root[data-theme="dark"] {
+            --surface-canvas: #090D16;
+            --surface-card: #111827;
+            --surface-elevated: #172033;
+            --surface-tint: rgba(59, 130, 246, 0.16);
+            --ink-primary: #F8FAFC;
+            --ink-secondary: #CBD5E1;
+            --ink-muted: #94A3B8;
+            --accent-blue: #3B82F6;
+            --accent-blue-deep: #93C5FD;
+            --accent-blue-soft: rgba(59, 130, 246, 0.22);
+            --accent-amber: #F59E0B;
+            --accent-amber-bg: rgba(245, 158, 11, 0.14);
+            --accent-amber-border: rgba(251, 191, 36, 0.36);
+            --accent-amber-ink: #FDE68A;
+            --accent-teal: #2DD4BF;
+            --accent-violet: #A78BFA;
+            --accent-rose: #F87171;
+            --line-hairline: rgba(148, 163, 184, 0.16);
+            --line-soft: #263349;
+            --shadow-card: 0 10px 26px -8px rgba(0, 0, 0, 0.55), 0 2px 6px -1px rgba(0, 0, 0, 0.4);
+            --shadow-float: 0 12px 28px -6px rgba(37, 99, 235, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Poppins', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #EEF2F7;
+            background-image:
+                radial-gradient(at 12% 0%, rgba(37, 99, 235, 0.06) 0px, transparent 45%),
+                radial-gradient(at 92% 8%, rgba(14, 165, 233, 0.05) 0px, transparent 42%);
+            color: var(--ink-secondary);
+            font-size: 15.5px;
+            line-height: 1.72;
+            letter-spacing: 0.01em;
+            padding-bottom: 98px;
+            overflow-x: hidden;
+        }
+
+        :root[data-theme="dark"] body {
+            background-color: var(--surface-canvas);
+            background-image:
+                radial-gradient(at 12% 0%, rgba(59, 130, 246, 0.14) 0px, transparent 48%),
+                radial-gradient(at 92% 8%, rgba(14, 165, 233, 0.1) 0px, transparent 44%);
+        }
+
+        body.expense-iframe-open {
+            overflow: hidden;
+        }
+
+        .num-tabular {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ================= 記帳 iframe 覆蓋層 ================= */
+        .expense-iframe-overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            background-color: var(--surface-canvas, #F3F5F9);
+            z-index: 2050;
+        }
+
+        .expense-iframe-overlay.active {
+            display: flex;
+        }
+
+        
+
+        .expense-iframe-frame {
+            flex: 1 1 auto;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background-color: var(--surface-canvas, #F3F5F9);
+        }
+
+        /* ================= 頂部 Header 與工具膠囊 ================= */
+        header {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #2563EB 100%);
+            color: #FFFFFF;
+            padding: 10px 14px;
+            border-bottom-left-radius: 18px;
+            border-bottom-right-radius: 18px;
+            box-shadow: 0 8px 22px -8px rgba(15, 23, 42, 0.28);
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        :root[data-theme="dark"] header {
+            background: linear-gradient(135deg, #050811 0%, #0F1E46 58%, #1D4ED8 100%);
+            border-bottom-color: rgba(148, 163, 184, 0.16);
+            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.65);
+        }
+
+        .header-inner {
+            max-width: 620px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .header-text {
+            text-align: left;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        header h1 {
+            font-size: 1.06rem;
+            font-weight: 700;
+            margin-bottom: 0;
+            letter-spacing: 0.3px;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .map-pref-chip,
+        .theme-toggle-chip {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 0;
+            padding: 5px 11px;
+            min-height: 32px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.15);
+            color: #FFFFFF;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .theme-toggle-chip {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            font-size: 0.88rem;
+        }
+
+        .map-pref-brand {
+            letter-spacing: 0.35px;
+            font-weight: 700;
+        }
+
+        .map-pref-chip:hover,
+        .map-pref-chip:active,
+        .theme-toggle-chip:hover,
+        .theme-toggle-chip:active {
+            background: rgba(255, 255, 255, 0.24);
+            transform: translateY(-1px);
+        }
+
+        .map-pref-chip.is-apple {
+            background: rgba(255, 255, 255, 0.92);
+            color: #0F172A;
+            border-color: rgba(255, 255, 255, 0.92);
+        }
+
+        :root[data-theme="dark"] .map-pref-chip {
+            background: rgba(255, 255, 255, 0.14);
+            color: #F8FAFC;
+            border-color: rgba(148, 163, 184, 0.32);
+        }
+
+        :root[data-theme="dark"] .map-pref-chip.is-apple {
+            background: #E2E8F0;
+            color: #0F172A;
+            border-color: #E2E8F0;
+        }
+
+        /* ================= 膠囊式 Day 切換列 ================= */
+        .day-nav {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            padding: 11px 16px;
+            gap: 8px;
+            background: rgba(243, 245, 249, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 54px;
+            z-index: 1010;
+            scrollbar-width: none;
+            border-bottom: 1px solid var(--line-hairline);
+        }
+
+        .day-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        :root[data-theme="dark"] .day-nav {
+            background: rgba(9, 13, 22, 0.92);
+        }
+
+        .day-btn {
+            background-color: var(--surface-card);
+            color: var(--ink-primary);
+            border: 1px solid var(--line-hairline);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        .day-btn:hover {
+            border-color: rgba(37, 99, 235, 0.35);
+            color: var(--accent-blue);
+        }
+
+        :root[data-theme="dark"] .day-btn {
+            color: var(--ink-secondary);
+        }
+
+        .day-btn.active {
+            background: linear-gradient(135deg, #2563EB, #1D4ED8);
+            color: #FFFFFF;
+            border-color: transparent;
+            box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.45);
+            transform: translateY(-1px);
+        }
+
+        :root[data-theme="dark"] .day-btn.active {
+            background: linear-gradient(135deg, #3B82F6, #2563EB);
+        }
+
+        /* ================= 主內容容器與分頁切換 ================= */
+        .container-custom {
+            padding: 16px 15px;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        .main-tab-content,
+        .day-section {
+            display: none;
+        }
+
+        .main-tab-content.active {
+            display: block;
+        }
+
+        .day-section.active {
+            display: block;
+            animation: cardReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes cardReveal {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================= 每日標題橫幅與天氣標籤 ================= */
+        .day-title-box {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 62%, #1E293B 100%);
+            color: #FFFFFF;
+            padding: 18px 20px;
+            border-radius: var(--radius-xl);
+            margin-bottom: 18px;
+            box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .day-title-box::before {
+            content: "";
+            position: absolute;
+            top: -42px;
+            right: -36px;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(96, 165, 250, 0.22) 0%, rgba(96, 165, 250, 0) 70%);
+            pointer-events: none;
+        }
+
+        :root[data-theme="dark"] .day-title-box {
+            background: linear-gradient(135deg, #0F172A 0%, #172554 58%, #1E293B 100%);
+            border-color: rgba(148, 163, 184, 0.2);
+            box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        .day-title-header {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .day-title-box h2 {
+            font-size: 1.22rem;
+            font-weight: 700;
+            margin: 0;
+            white-space: nowrap;
+            letter-spacing: 0.35px;
+            line-height: 1.2;
+        }
+
+        .day-title-box p {
+            position: relative;
+            z-index: 1;
+            font-size: 0.9rem;
+            color: rgba(241, 245, 249, 0.92);
+            margin: 0;
+            line-height: 1.5;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .weather-box {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .weather-badge-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .weather-cond-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            color: #FFFFFF;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            line-height: 1.25;
+            white-space: nowrap;
+            max-width: 82px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .weather-badge {
+            background: rgba(253, 224, 71, 0.14);
+            backdrop-filter: blur(6px);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #FDE047;
+            border: 1px solid rgba(253, 224, 71, 0.28);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .weather-note {
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.78);
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        /* ================= 時間軸與行程卡片 ================= */
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+            border-left: 2px solid rgba(37, 99, 235, 0.18);
+            margin-left: 10px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .timeline-badge {
+            position: absolute;
+            left: -29px;
+            top: 18px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--accent-blue);
+            border: 3px solid var(--surface-canvas);
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+        }
+
+        .card-custom {
+            background-color: var(--surface-card);
+            border-radius: var(--radius-xl);
+            padding: 20px 18px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--line-hairline);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card-custom:hover {
+            border-color: rgba(37, 99, 235, 0.18);
+        }
+
+        .time-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background-color: var(--surface-tint);
+            color: var(--accent-blue-deep);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 999px;
+            margin-bottom: 9px;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.2px;
+        }
+
+        :root[data-theme="dark"] .time-tag {
+            background-color: rgba(59, 130, 246, 0.18);
+            color: #93C5FD;
+        }
+
+        .card-title {
+            font-size: 1.06rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            margin-bottom: 10px;
+            line-height: 1.48;
+            letter-spacing: -0.01em;
+        }
+
+        .card-desc {
+            font-size: 0.94rem;
+            color: var(--ink-secondary);
+            margin-bottom: 14px;
+            line-height: 1.76;
+        }
+
+        .card-desc-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .desc-line {
+            line-height: 1.74;
+        }
+
+        .desc-pill-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-blue-deep);
+            background-color: var(--surface-tint);
+            padding: 1px 8px;
+            border-radius: 6px;
+            margin-right: 6px;
+            vertical-align: baseline;
+        }
+
+        :root[data-theme="dark"] .desc-pill-label {
+            background-color: rgba(59, 130, 246, 0.2);
+            color: #93C5FD;
+        }
+
+        /* ================= 預約編號與車站徽章 ================= */
+        .booking-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #EEF2FF, #E0E7FF);
+            border: 1px solid #C7D2FE;
+            color: #3730A3;
+            font-size: 0.84rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            box-shadow: 0 2px 6px rgba(79, 70, 229, 0.08);
+        }
+
+        .booking-pill:hover {
+            background: linear-gradient(135deg, #E0E7FF, #C7D2FE);
+            transform: translateY(-1px);
+        }
+
+        .booking-pill code {
+            color: #1E1B4B;
+            font-size: 0.88rem;
+            background: rgba(255, 255, 255, 0.72);
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        :root[data-theme="dark"] .booking-pill {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.24), rgba(79, 70, 229, 0.18));
+            border-color: rgba(129, 140, 248, 0.36);
+            color: #E0E7FF;
+        }
+
+        :root[data-theme="dark"] .booking-pill code {
+            background: rgba(15, 23, 42, 0.72);
+            color: #F8FAFC;
+        }
+
+        .mrt-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background-color: #0284C7;
+            color: #FFFFFF !important;
+            font-size: 0.82rem;
+            font-weight: 600;
+            line-height: 1.38;
+            padding: 2px 9px;
+            border-radius: 999px;
+            text-decoration: none !important;
+            margin: 2px 3px;
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.22);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+            vertical-align: middle;
+        }
+
+        .mrt-badge:hover,
+        .mrt-badge:focus {
+            background-color: #0369A1;
+            color: #FFFFFF !important;
+            transform: translateY(-1px);
+        }
+
+        .mrt-badge i {
+            font-size: 0.74rem;
+        }
+
+        /* ================= 交通接駁與重點提醒區塊 ================= */
+        .transit-time-block {
+            background-color: var(--surface-card);
+            border: 1px solid var(--line-hairline);
+            border-left: 4px solid #0284C7;
+            border-radius: var(--radius-lg);
+            padding: 16px 17px;
+            margin: 16px 0 18px 0;
+            font-size: 0.88rem;
+            color: var(--ink-secondary);
+            line-height: 1.74;
+            box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.05);
+        }
+
+        .transit-note-line {
+            margin-top: 6px;
+            padding: 7px 10px;
+            border-radius: 10px;
+            background-color: var(--surface-elevated);
+            border: 1px solid var(--line-hairline);
+            font-size: 0.86rem;
+            line-height: 1.65;
+        }
+
+        :root[data-theme="dark"] .transit-note-line {
+            background-color: #0F172A;
+            border-color: var(--line-soft);
+        }
+
+        .alert-block {
+            background-color: #FFFBEB;
+            border: 1px solid #F59E0B;
+            border-left: 5px solid #D97706;
+            border-radius: var(--radius-md);
+            padding: 11px 13px;
+            margin-top: 11px;
+            font-size: 0.86rem;
+            color: #78350F;
+            line-height: 1.5;
+            box-shadow: 0 3px 10px -4px rgba(217, 119, 6, 0.22);
+        }
+
+        :root[data-theme="dark"] .alert-block {
+            background-color: rgba(245, 158, 11, 0.15);
+            border-color: rgba(251, 191, 36, 0.45);
+            border-left-color: #FBBF24;
+            color: #FEF3C7;
+            box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.45);
+        }
+
+        .alert-block-title {
+            font-weight: 800;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #92400E;
+            font-size: 0.88rem;
+            letter-spacing: 0.2px;
+        }
+
+        :root[data-theme="dark"] .alert-block-title {
+            color: #FDE047;
+        }
+
+        .alert-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .alert-list li {
+            position: relative;
+            padding-left: 13px;
+        }
+
+        .alert-list li::before {
+            content: "•";
+            position: absolute;
+            left: 2px;
+            top: 0;
+            font-weight: 800;
+            color: #D97706;
+        }
+
+        :root[data-theme="dark"] .alert-list li::before {
+            color: #FBBF24;
+        }
+
+        .kw-hi {
+            display: inline-block;
+            background-color: #FEF08A;
+            color: #78350F;
+            font-weight: 800;
+            padding: 0 5px;
+            border-radius: 5px;
+            border: 1px solid rgba(217, 119, 6, 0.35);
+            font-variant-numeric: tabular-nums;
+        }
+
+        :root[data-theme="dark"] .kw-hi {
+            background-color: rgba(250, 204, 21, 0.24);
+            color: #FEF08A;
+            border-color: rgba(250, 204, 21, 0.45);
+        }
+
+        .alert-address-box {
+            margin-top: 6px;
+            padding: 6px 9px;
+            background-color: #FFFFFF;
+            border: 1px dashed #F59E0B;
+            border-radius: 8px;
+            color: #0F172A;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        :root[data-theme="dark"] .alert-address-box {
+            background-color: #0F172A;
+            border-color: rgba(251, 191, 36, 0.45);
+            color: #F8FAFC;
+        }
+
+        /* ================= 卡片操作按鈕 ================= */
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn-map {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background: linear-gradient(135deg, #2563EB, #1D4ED8);
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 4px 12px -3px rgba(37, 99, 235, 0.38);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .btn-map:hover {
+            color: #FFFFFF;
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+
+        /* ================= 底部導覽列 ================= */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            min-height: 68px;
+            background-color: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-top: 1px solid var(--line-hairline);
+            box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+            padding: 0 6px env(safe-area-inset-bottom) 6px;
+        }
+
+        :root[data-theme="dark"] .bottom-bar {
+            background-color: rgba(13, 19, 34, 0.94);
+            box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.55);
+        }
+
+        .bottom-bar .bar-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink-muted);
+            background-color: transparent;
+            font-size: 0.82rem;
+            font-weight: 500;
+            line-height: 1.25;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            flex: 1 1 0;
+            min-width: 0;
+            min-height: 62px;
+            padding: 7px 4px;
+            white-space: nowrap;
+            transition: color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+            border-radius: 14px;
+        }
+
+        .bottom-bar .bar-item i {
+            font-size: 1.12rem;
+            margin-bottom: 3px;
+        }
+
+        .bottom-bar .bar-item.active {
+            color: var(--accent-blue);
+            font-weight: 700;
+            background-color: rgba(37, 99, 235, 0.08);
+        }
+
+        :root[data-theme="dark"] .bottom-bar .bar-item.active {
+            color: #93C5FD;
+            background-color: rgba(59, 130, 246, 0.16);
+        }
+
+        .bottom-bar .bar-item.hotel-action {
+            color: var(--accent-blue-deep);
+            font-weight: 600;
+        }
+
+        .bottom-bar .bar-item.hotel-action:hover {
+            background-color: var(--surface-tint);
+            color: var(--accent-blue);
+        }
+
+        :root[data-theme="dark"] .bottom-bar .bar-item.hotel-action {
+            color: #93C5FD;
+        }
+
+        :root[data-theme="dark"] .bottom-bar .bar-item.hotel-action:hover {
+            background-color: rgba(59, 130, 246, 0.16);
+            color: #BFDBFE;
+        }
+
+        /* ================= 重點提示頁卡片與按鈕 ================= */
+        .tip-card {
+            background: var(--surface-card);
+            border-radius: var(--radius-xl);
+            padding: 18px 17px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--line-hairline);
+            border-left: 5px solid var(--accent-blue);
+            font-size: 0.9rem;
+        }
+
+        .tip-card.flight { border-left-color: #2563EB; }
+        .tip-card.emergency { border-left-color: #DC2626; }
+        .tip-card.booking { border-left-color: #7C3AED; }
+        .tip-card.gear { border-left-color: #0D9488; }
+
+        .tip-card-title {
+            font-size: 1.03rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ticket-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface-elevated);
+            border: 1px solid var(--line-hairline);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            transition: all 0.18s ease;
+        }
+
+        .ticket-row:hover {
+            background: #F1F5F9;
+            border-color: #CBD5E1;
+        }
+
+        :root[data-theme="dark"] .ticket-row:hover {
+            background-color: #1E293B !important;
+            border-color: var(--line-soft) !important;
+        }
+
+        :root[data-theme="dark"] .ticket-row {
+            background-color: var(--surface-elevated) !important;
+            color: var(--ink-secondary) !important;
+            border-color: var(--line-hairline) !important;
+        }
+
+        .emergency-btn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .emergency-btn {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #991B1B;
+            border-radius: var(--radius-md);
+            padding: 11px 12px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .emergency-btn:hover {
+            background: #FEE2E2;
+            color: #7F1D1D;
+            transform: translateY(-1px);
+        }
+
+        .emergency-btn.full {
+            grid-column: span 2;
+        }
+
+        :root[data-theme="dark"] .emergency-btn {
+            background-color: rgba(185, 28, 28, 0.2);
+            border-color: rgba(248, 113, 113, 0.38);
+            color: #FECACA;
+        }
+
+        :root[data-theme="dark"] .emergency-btn:hover {
+            background-color: rgba(185, 28, 28, 0.32);
+            color: #FFFFFF;
+        }
+
+        /* Bootstrap 文字輔助類主題適配 */
+        .text-muted { color: var(--ink-muted) !important; }
+        .text-secondary { color: var(--ink-secondary) !important; }
+        :root[data-theme="dark"] .text-dark { color: var(--ink-secondary) !important; }
+
+        /* ================= 浮動工具（回到頂部 / Toast） ================= */
+        #backToTopBtn {
+            position: fixed;
+            bottom: 84px;
+            right: 18px;
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #2563EB, #1D4ED8);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 50%;
+            box-shadow: var(--shadow-float);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.02rem;
+            cursor: pointer;
+            z-index: 1050;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.2s ease;
+        }
+
+        #backToTopBtn.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #copyToast {
+            position: fixed;
+            bottom: 86px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #0F172A;
+            color: #FFFFFF;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
+            z-index: 2100;
+            display: none;
+            white-space: nowrap;
+        }
+
+        /* ================= 手機版響應式微調 ================= */
+        @media (max-width: 600px) {
+            body {
+                font-size: 15px;
+                line-height: 1.65;
+            }
+            header {
+                padding: 9px 12px;
+                border-bottom-left-radius: 16px;
+                border-bottom-right-radius: 16px;
+            }
+            header h1 {
+                font-size: 1.0rem;
+            }
+            .map-pref-chip {
+                padding: 5px 10px;
+                min-height: 30px;
+                font-size: 0.72rem;
+            }
+            .theme-toggle-chip {
+                width: 30px;
+                height: 30px;
+                font-size: 0.82rem;
+            }
+            .day-nav {
+                top: 52px;
+                padding: 10px 13px;
+                gap: 7px;
+            }
+            .container-custom {
+                padding: 14px 13px;
+            }
+            .card-custom,
+            .tip-card {
+                padding: 18px 16px;
+                margin-bottom: 16px;
+                border-radius: 18px;
+            }
+            .card-desc {
+                font-size: 0.93rem;
+                line-height: 1.76;
+            }
+            .transit-time-block {
+                padding: 15px;
+                line-height: 1.75;
+            }
+            .bottom-bar .bar-item {
+                padding: 6px 2px;
+                font-size: 0.78rem;
+            }
+            .bottom-bar .bar-item i {
+                font-size: 1.04rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="copyToast"><i class="fas fa-check-circle text-success me-1"></i> 已更新！</div>
+
+    <header>
+        <div class="header-inner">
+            <div class="header-text">
+                <h1>郴州3日遊</h1>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <button type="button" id="mapPrefBtn" class="map-pref-chip is-apple" onclick="toggleMapProvider()" title="預設使用 Apple 地圖（中國內地適用）" aria-label="切換預設導航地圖">
+                    <i class="fab fa-apple" id="mapPrefIcon"></i>
+                    <span id="mapPrefLabel" class="map-pref-brand">MAP</span>
+                </button>
+                <button type="button" id="themeToggleBtn" class="theme-toggle-chip" aria-pressed="false" aria-label="切換深夜模式" title="切換深夜模式" onclick="toggleDarkMode()">
+                    <i class="fas fa-moon" id="themeToggleIcon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主行程頁面 Tab 區塊 -->
+    <div id="tab-itinerary" class="main-tab-content active">
+        <div class="day-nav" id="dayNav"></div>
+
+        <div class="container-custom" id="itineraryContainer"></div>
+    </div>
+
+    <!-- 重點提示 Tab 區塊 (美化版) -->
+    <div id="tab-preparation" class="main-tab-content p-3 bootstrap-zone">
+        <div class="container-custom">
+
+            <!-- 卡片 1：高鐵與住宿 -->
+            <div class="tip-card flight">
+                <div class="tip-card-title text-primary"><i class="fas fa-train"></i> 高鐵班次與住宿資訊</div>
+                <ul class="small text-muted ps-3 mb-0" style="line-height: 1.7;">
+                    <li><b>去程 (G6080)：</b> 25/12 (五) 08:07 香港西九龍站（閘口 6A）開車 ➔ 預計 10:37 抵達郴州西站</li>
+                    <li><b>回程 (G903)：</b> 27/12 (日) 19:45 郴州西站開車 ➔ 預計 22:01 抵達香港西九龍站</li>
+                    <li><b>交通方式：</b> 全程包車接送</li>
+                    <li><b>Day 1 住宿：</b> 郴州枝青鄉村渡假村</li>
+                    <li><b>Day 2 住宿：</b> 亞朵酒店（郴州市政府五岭大道店）</li>
+                </ul>
+            </div>
+
+            <!-- 卡片 2：成員與分帳 -->
+            <div class="tip-card booking">
+                <div class="tip-card-title text-purple" style="color: #7C3AED;"><i class="fas fa-users"></i> 同行成員與行程資訊</div>
+                <div class="ticket-row">
+                    <div>
+                        <div class="fw-bold text-dark small">👥 同行成員（5 人）</div>
+                        <div class="text-muted" style="font-size: 0.78rem;">KAHO, Astrid, Bowie, Vicky, Tina</div>
+                    </div>
+                </div>
+                <div class="ticket-row">
+                    <div>
+                        <div class="fw-bold text-dark small">🚄 去程高鐵 (25/12)</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">西九龍 08:07 開出，閘口 6A</div>
+                    </div>
+                    <span class="booking-pill mb-0" onclick="copyBooking('G6080')"><code>G6080</code> <i class="far fa-copy"></i></span>
+                </div>
+                <div class="ticket-row mb-0">
+                    <div>
+                        <div class="fw-bold text-dark small">🚄 回程高鐵 (27/12)</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">郴州西站 19:45 開出</div>
+                    </div>
+                    <span class="booking-pill mb-0" onclick="copyBooking('G903')"><code>G903</code> <i class="far fa-copy"></i></span>
+                </div>
+            </div>
+
+            <!-- 卡片 3：緊急聯絡電話 -->
+            <div class="tip-card emergency">
+                <div class="tip-card-title text-danger"><i class="fas fa-phone-alt"></i> 緊急聯絡與求助電話</div>
+                <p class="small text-muted mb-2">點擊即可直接撥號聯繫：</p>
+                <div class="emergency-btn-grid">
+                    <a href="tel:110" class="emergency-btn"><i class="fas fa-shield-alt"></i> 公安報警 (110)</a>
+                    <a href="tel:120" class="emergency-btn"><i class="fas fa-ambulance"></i> 醫療急救 (120)</a>
+                    <a href="tel:119" class="emergency-btn"><i class="fas fa-fire-extinguisher"></i> 火警 (119)</a>
+                    <a href="tel:+8521868" class="emergency-btn"><i class="fas fa-globe"></i> 香港入境處 1868</a>
+                </div>
+            </div>
+
+            <!-- 卡片 4：導航提醒 -->
+            <div class="tip-card" style="border-left-color: #0284C7;">
+                <div class="tip-card-title" style="color: #0284C7;"><i class="fas fa-map-marked-alt"></i> 地圖導航提醒</div>
+                <p class="small text-muted mb-0" style="line-height: 1.7;">
+                    中國內地無法直接使用 Google Maps，本行程已預設使用 <b>Apple 地圖</b>（於 iPhone / iPad / Mac 上可直接開啟）。若使用 Android 手機，建議改用高德地圖或百度地圖搜尋景點名稱。
+                </p>
+            </div>
+
+            <!-- 卡片 5：證件與裝備準備 -->
+            <div class="tip-card gear">
+                <div class="tip-card-title text-teal" style="color: #0D9488;"><i class="fas fa-suitcase-rolling"></i> 證件與裝備準備清單</div>
+                <ul class="small text-muted ps-3 mb-0" style="line-height: 1.7;">
+                    <li><b>證件：</b> 回鄉證正本（過關、乘搭高鐵及入住酒店必備）。</li>
+                    <li><b>支付：</b> 支付寶、微信支付（綁定信用卡或餘額），備少量人民幣現金。</li>
+                    <li><b>上網通訊：</b> 中國內地漫遊數據卡／eSIM。</li>
+                    <li><b>衣物建議（12 月下旬山區偏冷）：</b> 防風保暖外套、保暖內衣、手套、帽、防滑行山鞋（仰天湖及莽山五指峰海拔較高、風大）。</li>
+                    <li><b>隨身小物：</b> 行動電源、個人常備藥品、保濕用品。</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 浮動回到最上方按鈕 -->
+    <button id="backToTopBtn" onclick="scrollToTop()" title="回到最上方" aria-label="回到最上方">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- 底部 Tab 導覽列 -->
+    <div class="bottom-bar">
+        <button type="button" id="navBtn-itinerary" class="bar-item active" onclick="switchMainTab('itinerary')">
+            <i class="fas fa-calendar-alt"></i>
+            <span>每日行程</span>
+        </button>
+        <button type="button" id="navBtn-accounting" class="bar-item" onclick="switchMainTab('accounting')">
+            <i class="fas fa-wallet"></i>
+            <span>開支紀錄</span>
+        </button>
+        <button type="button" id="navBtn-preparation" class="bar-item" onclick="switchMainTab('preparation')">
+            <i class="fas fa-info-circle"></i>
+            <span>重點提示</span>
+        </button>
+        <button type="button" id="hotelHomeBtn" class="bar-item hotel-action" onclick="navigateToDayHotel()" title="導航回當晚入住酒店" aria-label="導航回當晚入住酒店">
+            <i class="fas fa-bed" id="hotelHomeIcon"></i>
+            <span id="hotelHomeLabel">回飯店</span>
+        </button>
+    </div>
+
+    <!-- 開支紀錄 iframe 覆蓋層 -->
+    <div id="expenseIframeOverlay" class="expense-iframe-overlay" aria-hidden="true">
+
+        <iframe id="expenseIframe" class="expense-iframe-frame" title="開支紀錄"></iframe>
+    </div>
+
+<!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* =========================================================
+           1. 旅程設定與開支頁 (iframe) 跨頁同步
+           ========================================================= */
+        const TRIP_CONFIG = {
+            tripId: 'chenzhou_2026_12',
+            tripTitle: '郴州3日遊',
+            periodLabel: '2026-12-25 to 2026-12-27',
+            startDate: '2026-12-25',
+            members: 'KAHO,Astrid,Bowie,Vicky,Tina',
+            baseCurrency: 'HKD',
+            foreignCurrency: 'CNY',
+            currencyUnit: 100,
+            defaultRate100ToBase: 108.00,
+            exportFileName: 'chenzhou-2026-expenses.json',
+            defaultPageFileName: 'chenzhou-3d.html',
+            defaultGasWebAppUrl: 'https://script.google.com/macros/s/AKfycbzv-cCIABLSgOWrv3q9LyPrcra63yzWKZH7D7M8F4JLrO8LfogeVPyqJlFNfCM-zHvp8g/exec'
+        };
+
+        const STORAGE_KEYS = {
+            activeTrip: 'universal_expense_active_trip_id_v1',
+            rateJpy100: 'chenzhou_rate_cny100',
+            selectedDay: 'chenzhou_selectedDay',
+            weatherCache: 'chenzhou_openmeteo_cache',
+            mapProvider: 'chenzhou_preferred_map_provider',
+            themeMode: 'chenzhou_theme_mode'
+        };
+
+        const HOST_DEFAULT_TRIP_ID = TRIP_CONFIG.tripId;
+        let expenseIframeInitialized = false;
+        let copyToastTimer = null;
+
+        (function initTripConfigFromEnv() {
+            try {
+                const urlTripId = new URLSearchParams(window.location.search).get('tripId');
+                const initialTripId = urlTripId || HOST_DEFAULT_TRIP_ID;
+                if (initialTripId) {
+                    TRIP_CONFIG.tripId = initialTripId;
+                    localStorage.setItem(STORAGE_KEYS.activeTrip, initialTripId);
+                }
+            } catch (e) {}
+        })();
+
+        function getCurrentThemeMode() {
+            return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        }
+
+        function getTrustedMessageOrigin() {
+            return (window.location.origin && window.location.origin !== 'null') ? window.location.origin : '*';
+        }
+
+        function buildSharedExpenseParams({ tripId, title, scriptUrl } = {}) {
+            const rateVal = localStorage.getItem(STORAGE_KEYS.rateJpy100) || String(TRIP_CONFIG.defaultRate100ToBase || 5.10);
+            const targetTripId = tripId || TRIP_CONFIG.tripId;
+            const targetTitle = title || TRIP_CONFIG.tripTitle;
+            const targetScriptUrl = scriptUrl || TRIP_CONFIG.defaultGasWebAppUrl;
+            const currentTheme = getCurrentThemeMode();
+            const unitVal = Number(TRIP_CONFIG.currencyUnit || 100);
+            return {
+                tripId: targetTripId,
+                trip: targetTripId,
+                title: targetTitle,
+                tripTitle: targetTitle,
+                periodLabel: TRIP_CONFIG.periodLabel,
+                cur: TRIP_CONFIG.foreignCurrency,
+                foreignCurrency: TRIP_CONFIG.foreignCurrency,
+                baseCur: TRIP_CONFIG.baseCurrency,
+                baseCurrency: TRIP_CONFIG.baseCurrency,
+                unit: unitVal,
+                rate: Number(rateVal) || Number(TRIP_CONFIG.defaultRate100ToBase || 5.10),
+                rateStr: rateVal,
+                days: Number(ITINERARY_DATA.length || 3),
+                start: TRIP_CONFIG.startDate,
+                members: TRIP_CONFIG.members,
+                gasUrl: targetScriptUrl,
+                scriptUrl: targetScriptUrl,
+                theme: currentTheme,
+                mode: currentTheme
+            };
+        }
+
+        function notifyExpenseIframeThemeChange(mode = getCurrentThemeMode()) {
+            const normalized = mode === 'dark' ? 'dark' : 'light';
+            try {
+                localStorage.setItem('universal_expense_theme_mode_v1', normalized);
+            } catch (e) {}
+            const frame = document.getElementById('expenseIframe');
+            if (frame && frame.contentWindow) {
+                frame.contentWindow.postMessage({
+                    type: 'SET_THEME_MODE',
+                    theme: normalized,
+                    mode: normalized
+                }, getTrustedMessageOrigin());
+            }
+        }
+
+        function getExpenseHandshakePayload({ tripId, title, scriptUrl } = {}) {
+            const shared = buildSharedExpenseParams({ tripId, title, scriptUrl });
+            const { rateStr, ...payload } = shared;
+            return {
+                type: 'SET_TRIP_ID',
+                ...payload,
+                forceOverride: true
+            };
+        }
+
+        function notifyExpenseIframeTripChange({ tripId, title, scriptUrl } = {}) {
+            const payload = getExpenseHandshakePayload({ tripId, title, scriptUrl });
+            const targetTripId = payload.tripId;
+
+            try {
+                localStorage.setItem(STORAGE_KEYS.activeTrip, targetTripId);
+            } catch (e) {}
+
+            const frame = document.getElementById('expenseIframe');
+            if (frame && frame.contentWindow) {
+                try {
+                    if (frame.contentWindow.localStorage) {
+                        frame.contentWindow.localStorage.setItem(STORAGE_KEYS.activeTrip, targetTripId);
+                    }
+                } catch (e) {}
+                frame.contentWindow.postMessage(payload, getTrustedMessageOrigin());
+            }
+        }
+
+        window.addEventListener('message', (event) => {
+            const trustedOrigin = getTrustedMessageOrigin();
+            if (trustedOrigin !== '*' && event.origin && event.origin !== 'null' && event.origin !== trustedOrigin) return;
+            const data = event && event.data;
+            if (!data || typeof data !== 'object') return;
+            if (data.type === 'EXPENSE_IFRAME_READY' || data.type === 'REQUEST_TRIP_CONFIG') {
+                notifyExpenseIframeTripChange();
+                notifyExpenseIframeThemeChange();
+            } else if (data.type === 'THEME_MODE_CHANGED' || data.type === 'SET_THEME_MODE') {
+                const incoming = data.mode || data.theme;
+                if (incoming === 'dark' || incoming === 'light') {
+                    localStorage.setItem(STORAGE_KEYS.themeMode, incoming);
+                    applyThemeMode(incoming);
+                }
+            } else if (
+                data.type === 'CLOSE_EXPENSE_IFRAME' ||
+                data.type === 'NAVIGATE_BACK' ||
+                data.type === 'NAVIGATE_BACK_TO_ITINERARY' ||
+                data.type === 'CLOSE_EXPENSE_MODAL' ||
+                data.type === 'CLOSE_IFRAME' ||
+                data.action === 'closeExpense'
+            ) {
+                closeExpenseIframe();
+            } else if (data.type === 'EXPENSE_RATE_UPDATED' && Number(data.rate) > 0) {
+                localStorage.setItem(STORAGE_KEYS.rateJpy100, Number(data.rate).toFixed(2));
+            }
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const overlay = document.getElementById('expenseIframeOverlay');
+                if (overlay && overlay.classList.contains('active')) {
+                    closeExpenseIframe();
+                }
+            }
+        });
+
+        function changeActiveTrip({ tripId, title, scriptUrl } = {}) {
+            if (!tripId) return;
+            TRIP_CONFIG.tripId = tripId;
+            if (title) TRIP_CONFIG.tripTitle = title;
+            if (scriptUrl) TRIP_CONFIG.defaultGasWebAppUrl = scriptUrl;
+
+            const frame = document.getElementById('expenseIframe');
+            if (frame && expenseIframeInitialized) {
+                frame.setAttribute('data-loaded-url', getExpenseFinalUrl());
+                frame.setAttribute('data-loaded-trip-id', TRIP_CONFIG.tripId);
+            }
+
+            notifyExpenseIframeTripChange({
+                tripId: TRIP_CONFIG.tripId,
+                title: TRIP_CONFIG.tripTitle,
+                scriptUrl: TRIP_CONFIG.defaultGasWebAppUrl
+            });
+        }
+
+        function getCurrentPageFileName() {
+            const parts = (window.location.pathname || '').split('/').filter(Boolean);
+            return parts.length ? parts[parts.length - 1] : (TRIP_CONFIG.defaultPageFileName || 'chenzhou-3d.html');
+        }
+
+        function getExpenseFinalUrl() {
+            const shared = buildSharedExpenseParams();
+            const retFile = getCurrentPageFileName();
+            const parentOrigin = (window.location.origin && window.location.origin !== 'null') ? window.location.origin : '';
+            const params = new URLSearchParams({
+                tripId: shared.tripId,
+                trip: shared.trip,
+                title: shared.title,
+                tripTitle: shared.tripTitle,
+                periodLabel: shared.periodLabel,
+                cur: shared.cur,
+                baseCur: shared.baseCur,
+                unit: String(shared.unit),
+                rate: shared.rateStr,
+                days: String(shared.days),
+                start: shared.start,
+                members: shared.members,
+                gasUrl: shared.gasUrl,
+                theme: shared.theme,
+                ret: retFile,
+                returnUrl: retFile,
+                ...(parentOrigin ? { parentOrigin } : {}),
+                _t: String(Date.now())
+            });
+            return `index.html?${params.toString()}`;
+        }
+
+        function loadExpenseIframeSrc(frame) {
+            const targetUrl = getExpenseFinalUrl();
+            frame.onload = () => notifyExpenseIframeTripChange();
+            frame.src = targetUrl;
+            frame.setAttribute('data-loaded-url', targetUrl);
+            frame.setAttribute('data-loaded-trip-id', TRIP_CONFIG.tripId);
+            expenseIframeInitialized = true;
+        }
+
+        function openExpenseIframe() {
+            const overlay = document.getElementById('expenseIframeOverlay');
+            const frame = document.getElementById('expenseIframe');
+            if (!overlay || !frame) return;
+
+            const currentLoadedTrip = frame.getAttribute('data-loaded-trip-id');
+            if (!expenseIframeInitialized || currentLoadedTrip !== TRIP_CONFIG.tripId) {
+                loadExpenseIframeSrc(frame);
+            } else {
+                notifyExpenseIframeTripChange();
+            }
+
+            overlay.classList.add('active');
+            overlay.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('expense-iframe-open');
+            document.querySelectorAll('.bottom-bar .bar-item').forEach(el => el.classList.remove('active'));
+            document.getElementById('navBtn-accounting')?.classList.add('active');
+        }
+
+        function closeExpenseIframe() {
+            const overlay = document.getElementById('expenseIframeOverlay');
+            if (!overlay) return;
+
+            overlay.classList.remove('active');
+            overlay.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('expense-iframe-open');
+
+            document.querySelectorAll('.bottom-bar .bar-item').forEach(el => el.classList.remove('active'));
+            const prepTab = document.getElementById('tab-preparation');
+            if (prepTab && prepTab.classList.contains('active')) {
+                document.getElementById('navBtn-preparation')?.classList.add('active');
+            } else {
+                document.getElementById('navBtn-itinerary')?.classList.add('active');
+            }
+        }
+
+        function reloadExpenseIframe() {
+            const frame = document.getElementById('expenseIframe');
+            if (frame) loadExpenseIframeSrc(frame);
+        }
+
+        function preloadExpenseIframe() {
+            const frame = document.getElementById('expenseIframe');
+            if (!frame) return;
+            const currentLoadedTrip = frame.getAttribute('data-loaded-trip-id');
+            if (!expenseIframeInitialized || currentLoadedTrip !== TRIP_CONFIG.tripId) {
+                loadExpenseIframeSrc(frame);
+            }
+        }
+
+        /* =========================================================
+           2. Open-Meteo 即時天氣預報與快取
+           ========================================================= */
+        const WEATHER_LOCATIONS = {
+            chenzhou: { name: '郴州', lat: 25.7705, lon: 113.0147 },
+            yangtianhu: { name: '仰天湖', lat: 25.6361, lon: 112.7128 },
+            mangshan: { name: '莽山五指峰', lat: 24.9489, lon: 112.9317 },
+            xiaodongjiang: { name: '小東江', lat: 25.8878, lon: 113.3075 }
+        };
+        const WEATHER_CACHE_TTL_MS = 30 * 60 * 1000;
+
+        function wmoToIconAndDesc(code) {
+            const c = Number(code);
+            if (c === 0) return { iconClass: 'fas fa-sun', color: '#FDE047', shortLabel: '晴', desc: '晴朗' };
+            if (c === 1) return { iconClass: 'fas fa-sun', color: '#FDE047', shortLabel: '晴時多雲', desc: '大致晴朗' };
+            if (c === 2) return { iconClass: 'fas fa-cloud-sun', color: '#FDE047', shortLabel: '多雲', desc: '局部多雲' };
+            if (c === 3) return { iconClass: 'fas fa-cloud', color: '#E2E8F0', shortLabel: '陰', desc: '多雲／陰天' };
+            if (c === 45 || c === 48) return { iconClass: 'fas fa-smog', color: '#CBD5E1', shortLabel: '有霧', desc: '有霧' };
+            if ([51, 53, 61, 80].includes(c)) {
+                return { iconClass: 'fas fa-cloud-rain', color: '#7DD3FC', shortLabel: '小雨', desc: '小雨／陣雨' };
+            }
+            if ([55, 56, 57, 63, 65, 66, 67, 81, 82].includes(c)) {
+                return { iconClass: 'fas fa-cloud-showers-heavy', color: '#38BDF8', shortLabel: '降雨', desc: '中到大雨／強陣雨' };
+            }
+            if ((c >= 71 && c <= 77) || c === 85 || c === 86) {
+                return { iconClass: 'fas fa-snowflake', color: '#BAE6FD', shortLabel: '降雪', desc: '降雪' };
+            }
+            if (c === 95) return { iconClass: 'fas fa-bolt', color: '#FACC15', shortLabel: '雷雨', desc: '雷暴' };
+            if (c === 96 || c === 99) return { iconClass: 'fas fa-bolt', color: '#FACC15', shortLabel: '大雷雨', desc: '強雷暴／冰雹' };
+            return { iconClass: 'fas fa-cloud-sun', color: '#FDE047', shortLabel: '多雲', desc: '天氣預報' };
+        }
+
+        function aggregateOpenMeteoDaily(dailyObj) {
+            const daily = {};
+            const dates = (dailyObj && dailyObj.time) || [];
+            const tMins = (dailyObj && dailyObj.temperature_2m_min) || [];
+            const tMaxs = (dailyObj && dailyObj.temperature_2m_max) || [];
+            const codes = (dailyObj && dailyObj.weather_code) || [];
+
+            dates.forEach((dateStr, idx) => {
+                const tMin = typeof tMins[idx] === 'number' ? tMins[idx] : null;
+                const tMax = typeof tMaxs[idx] === 'number' ? tMaxs[idx] : null;
+                if (tMin === null && tMax === null) return;
+
+                const meta = wmoToIconAndDesc(codes[idx]);
+                daily[dateStr] = {
+                    minTemp: tMin !== null ? tMin : tMax,
+                    maxTemp: tMax !== null ? tMax : tMin,
+                    iconClass: meta.iconClass,
+                    iconColor: meta.color,
+                    shortLabel: meta.shortLabel,
+                    desc: meta.desc
+                };
+            });
+            return daily;
+        }
+
+        async function fetchLocationForecast(locKey) {
+            const loc = WEATHER_LOCATIONS[locKey];
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=14`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`${loc.name} Open-Meteo 請求失敗 (${res.status})`);
+            const data = await res.json();
+            return aggregateOpenMeteoDaily(data.daily);
+        }
+
+        function applyWeatherToDOM(dailyByLoc, statusNoteSuffix) {
+            document.querySelectorAll('.day-section').forEach(sec => {
+                const secDate = sec.getAttribute('data-date');
+                const locKey = sec.getAttribute('data-weather-loc') || 'chenzhou';
+                const locName = (WEATHER_LOCATIONS[locKey] && WEATHER_LOCATIONS[locKey].name) || '郴州';
+                const badge = sec.querySelector('.weather-badge');
+                const condEl = document.getElementById(`weather-cond-${secDate}`);
+                const noteEl = sec.querySelector('.weather-note');
+                const info = (dailyByLoc[locKey] || {})[secDate];
+
+                if (badge && info) {
+                    badge.innerHTML = `<i class="${info.iconClass}" style="color:${info.iconColor};"></i> ${Math.round(info.minTemp)}°C - ${Math.round(info.maxTemp)}°C`;
+                    if (condEl && info.shortLabel) {
+                        condEl.style.display = '';
+                        condEl.textContent = info.shortLabel;
+                        condEl.title = `${locName}：${info.desc || info.shortLabel}`;
+                    }
+                    if (info.desc) badge.title = `${locName}（Open-Meteo）：${info.desc}`;
+                    if (noteEl) noteEl.textContent = `${locName} · Open-Meteo${statusNoteSuffix || ''}`;
+                } else {
+                    if (badge) {
+                        badge.innerHTML = `<i class="fas fa-cloud-sun"></i> --°C`;
+                        badge.title = `${locName}（Open-Meteo）：尚無該日預報`;
+                    }
+                    if (condEl) {
+                        condEl.textContent = '';
+                        condEl.style.display = 'none';
+                    }
+                    if (noteEl) noteEl.textContent = `${locName} · 尚無該日預報`;
+                }
+            });
+        }
+
+        async function fetchRealtimeWeather() {
+            try {
+                const cachedRaw = localStorage.getItem(STORAGE_KEYS.weatherCache);
+                if (cachedRaw) {
+                    const cached = JSON.parse(cachedRaw);
+                    if (cached && cached.timestamp && (Date.now() - cached.timestamp < WEATHER_CACHE_TTL_MS) && cached.data) {
+                        applyWeatherToDOM(cached.data, '');
+                        return;
+                    }
+                }
+            } catch (e) {}
+
+            try {
+                const [czDaily, ythDaily, msDaily, xdjDaily] = await Promise.all([
+                    fetchLocationForecast('chenzhou'),
+                    fetchLocationForecast('yangtianhu'),
+                    fetchLocationForecast('mangshan'),
+                    fetchLocationForecast('xiaodongjiang')
+                ]);
+                const dailyByLoc = {
+                    chenzhou: czDaily,
+                    yangtianhu: ythDaily,
+                    mangshan: msDaily,
+                    xiaodongjiang: xdjDaily
+                };
+
+                try {
+                    localStorage.setItem(STORAGE_KEYS.weatherCache, JSON.stringify({
+                        timestamp: Date.now(),
+                        data: dailyByLoc
+                    }));
+                } catch (e) {}
+
+                applyWeatherToDOM(dailyByLoc, '');
+            } catch (err) {
+                console.error('更新 Open-Meteo 天氣失敗:', err);
+                try {
+                    const cachedRaw = localStorage.getItem(STORAGE_KEYS.weatherCache);
+                    if (cachedRaw) {
+                        const cached = JSON.parse(cachedRaw);
+                        if (cached && cached.data) {
+                            applyWeatherToDOM(cached.data, ' (快取)');
+                            return;
+                        }
+                    }
+                } catch (e) {}
+
+                document.querySelectorAll('.day-section').forEach(sec => {
+                    const locKey = sec.getAttribute('data-weather-loc') || 'chenzhou';
+                    const locName = (WEATHER_LOCATIONS[locKey] && WEATHER_LOCATIONS[locKey].name) || '郴州';
+                    const noteEl = sec.querySelector('.weather-note');
+                    if (noteEl) noteEl.textContent = `${locName} · Open-Meteo 連線失敗`;
+                });
+            }
+        }
+
+        /* =========================================================
+           3. 介面互動、導覽、地圖與深夜模式
+           ========================================================= */
+        function getSavedSelectedDay() {
+            return parseInt(localStorage.getItem(STORAGE_KEYS.selectedDay) || '1', 10) || 1;
+        }
+
+        function showCopyToast(htmlContent, durationMs = 2200) {
+            const toast = document.getElementById('copyToast');
+            if (!toast) return;
+            if (copyToastTimer) {
+                clearTimeout(copyToastTimer);
+                copyToastTimer = null;
+            }
+            toast.innerHTML = htmlContent;
+            toast.style.display = 'block';
+            copyToastTimer = setTimeout(() => {
+                toast.style.display = 'none';
+                copyToastTimer = null;
+            }, durationMs);
+        }
+
+        function copyBooking(code) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(code);
+            } else {
+                const textArea = document.createElement('textarea');
+                textArea.value = code;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-999999px';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                try { document.execCommand('copy'); } catch (err) {}
+                textArea.remove();
+            }
+            showCopyToast(`<i class="fas fa-check-circle text-success me-1"></i> 已複製編號：${code}`, 2000);
+        }
+
+        function switchMainTab(tabName) {
+            if (tabName === 'accounting') {
+                openExpenseIframe();
+                return;
+            }
+            closeExpenseIframe();
+            document.querySelectorAll('.main-tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.bottom-bar .bar-item').forEach(el => el.classList.remove('active'));
+
+            if (tabName === 'itinerary') {
+                document.getElementById('tab-itinerary').classList.add('active');
+                document.getElementById('navBtn-itinerary').classList.add('active');
+                switchDay(getSavedSelectedDay());
+            } else if (tabName === 'preparation') {
+                document.getElementById('tab-preparation').classList.add('active');
+                document.getElementById('navBtn-preparation').classList.add('active');
+            }
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        function renderDayNavButtons() {
+            const navEl = document.getElementById('dayNav');
+            if (!navEl || !Array.isArray(ITINERARY_DATA)) return;
+            const activeDay = getSavedSelectedDay();
+            navEl.innerHTML = ITINERARY_DATA.map(d => {
+                const dNum = parseInt(d.day, 10);
+                const isActive = dNum === activeDay;
+                return `<button type="button" class="day-btn${isActive ? ' active' : ''}" data-day="${dNum}" onclick="switchDay(${dNum})">Day ${dNum}</button>`;
+            }).join('');
+        }
+
+        function switchDay(dayNum) {
+            const itTab = document.getElementById('tab-itinerary');
+            if (!itTab || !itTab.classList.contains('active')) return;
+            const targetDayNum = parseInt(dayNum, 10) || 1;
+            const buttons = document.querySelectorAll('.day-nav .day-btn');
+            buttons.forEach((btn, idx) => {
+                const btnDay = parseInt(btn.getAttribute('data-day') || (ITINERARY_DATA[idx] && ITINERARY_DATA[idx].day), 10);
+                if (btnDay === targetDayNum) {
+                    btn.classList.add('active');
+                    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            document.querySelectorAll('.day-section').forEach(sec => sec.classList.remove('active'));
+            const targetSection = document.getElementById(`daySection-${targetDayNum}`);
+            if (targetSection) targetSection.classList.add('active');
+            localStorage.setItem(STORAGE_KEYS.selectedDay, targetDayNum);
+            syncHotelHomeButton(targetDayNum);
+        }
+
+        function escapeHtmlAttr(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backToTopBtn');
+            if (!btn) return;
+            btn.classList.toggle('show', window.scrollY > 250);
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function isAppleMapDevice() {
+            const ua = navigator.userAgent || '';
+            const platform = navigator.platform || '';
+            const isIOS = /iPad|iPhone|iPod/.test(ua);
+            const isIPadOS13Plus = platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+            const isMac = /Macintosh|Mac OS X/.test(ua) && !isIPadOS13Plus;
+            return isIOS || isIPadOS13Plus || isMac;
+        }
+
+        function getEffectiveMapProvider() {
+            const saved = localStorage.getItem(STORAGE_KEYS.mapProvider) || 'apple';
+            if (saved === 'apple' && !isAppleMapDevice()) return 'apple';
+            return saved === 'google' ? 'google' : 'apple';
+        }
+
+        function buildProviderMapUrl(query, provider, options = {}) {
+            const cleanQ = String(query || '').trim();
+            if (!cleanQ) return 'https://maps.apple.com/';
+            if (/^https?:\/\//i.test(cleanQ)) return cleanQ;
+            const encoded = encodeURIComponent(cleanQ);
+            const useApple = (provider === 'apple');
+            if (options && options.directions) {
+                const mode = options.travelMode === 'transit' ? 'r' : 'd';
+                if (useApple) return `https://maps.apple.com/?daddr=${encoded}&dirflg=${mode}`;
+                const gMode = options.travelMode === 'transit' ? 'transit' : 'driving';
+                return `https://www.google.com/maps/dir/?api=1&destination=${encoded}&travelmode=${gMode}`;
+            }
+            return useApple
+                ? `https://maps.apple.com/?q=${encoded}`
+                : `https://maps.google.com/?q=${encoded}`;
+        }
+
+        function refreshAllMapLinks() {
+            const provider = getEffectiveMapProvider();
+            const appleSupported = isAppleMapDevice();
+            const btn = document.getElementById('mapPrefBtn');
+            const label = document.getElementById('mapPrefLabel');
+            const icon = document.getElementById('mapPrefIcon');
+
+            if (btn && label && icon) {
+                if (!appleSupported) {
+                    btn.classList.remove('is-apple');
+                    label.textContent = 'MAP';
+                    icon.className = 'fab fa-google';
+                    btn.title = '目前裝置非 Apple 裝置，自動使用 Google 地圖';
+                } else if (provider === 'apple') {
+                    btn.classList.add('is-apple');
+                    label.textContent = 'MAP';
+                    icon.className = 'fab fa-apple';
+                    btn.title = '目前使用 Apple 地圖，點擊切換為 Google 地圖';
+                } else {
+                    btn.classList.remove('is-apple');
+                    label.textContent = 'MAP';
+                    icon.className = 'fab fa-google';
+                    btn.title = '目前使用 Google 地圖，點擊切換為 Apple 地圖';
+                }
+            }
+
+            document.querySelectorAll('a[data-map-query]').forEach(a => {
+                const q = a.getAttribute('data-map-query') || '';
+                const exactGmapUrl = a.getAttribute('data-gmap-url') || '';
+                if (provider === 'google' && exactGmapUrl) {
+                    a.href = exactGmapUrl;
+                } else if (q) {
+                    a.href = buildProviderMapUrl(q, provider);
+                }
+            });
+        }
+
+        function resolveAnchorMapUrl(anchorEl) {
+            if (!anchorEl) return '';
+            const provider = getEffectiveMapProvider();
+            const exactGmapUrl = anchorEl.getAttribute('data-gmap-url') || '';
+            if (provider === 'google' && exactGmapUrl) return exactGmapUrl;
+            const q = anchorEl.getAttribute('data-map-query') || '';
+            return buildProviderMapUrl(q, provider);
+        }
+
+        function handleMapLinkClick(event, anchorEl) {
+            if (!anchorEl) return true;
+            const url = resolveAnchorMapUrl(anchorEl);
+            if (url) anchorEl.href = url;
+            return true;
+        }
+
+        document.addEventListener('click', (event) => {
+            const anchorEl = event.target && event.target.closest ? event.target.closest('a[data-map-query]') : null;
+            if (!anchorEl) return;
+            const url = resolveAnchorMapUrl(anchorEl);
+            if (url) anchorEl.href = url;
+        });
+
+        function toggleMapProvider() {
+            if (!isAppleMapDevice()) {
+                showCopyToast('<i class="fas fa-info-circle text-info me-1"></i> 此裝置無 Apple 地圖，維持使用 Google 地圖', 2000);
+                localStorage.setItem(STORAGE_KEYS.mapProvider, 'google');
+                refreshAllMapLinks();
+                return;
+            }
+
+            const current = localStorage.getItem(STORAGE_KEYS.mapProvider) || 'google';
+            const next = current === 'apple' ? 'google' : 'apple';
+            localStorage.setItem(STORAGE_KEYS.mapProvider, next);
+            refreshAllMapLinks();
+
+            const nameText = next === 'apple' ? 'Apple 地圖' : 'Google 地圖';
+            const iconClass = next === 'apple' ? 'fab fa-apple' : 'fab fa-google';
+            showCopyToast(`<i class="${iconClass} text-warning me-1"></i> 已切換預設導航為「${nameText}」`, 1800);
+        }
+
+        function applyThemeMode(mode) {
+            const isDark = mode === 'dark';
+            document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+            const btn = document.getElementById('themeToggleBtn');
+            const icon = document.getElementById('themeToggleIcon');
+            if (btn) {
+                btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+                const modeLabel = isDark ? '切換日間模式' : '切換深夜模式';
+                btn.setAttribute('aria-label', modeLabel);
+                btn.setAttribute('title', modeLabel);
+            }
+            if (icon) icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        function toggleDarkMode() {
+            const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            localStorage.setItem(STORAGE_KEYS.themeMode, next);
+            applyThemeMode(next);
+            notifyExpenseIframeThemeChange(next);
+            showCopyToast(`<i class="fas ${next === 'dark' ? 'fa-moon' : 'fa-sun'} text-warning me-1"></i> 已切換為${next === 'dark' ? '深夜模式' : '日間模式'}`, 1600);
+        }
+
+        (function initThemeEarly() {
+            const saved = localStorage.getItem(STORAGE_KEYS.themeMode);
+            if (saved === 'dark' || saved === 'light') {
+                applyThemeMode(saved);
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                applyThemeMode('dark');
+            } else {
+                applyThemeMode('light');
+            }
+        })();
+
+        function syncDayNavTop() {
+            const headerEl = document.querySelector('header');
+            const navEl = document.querySelector('.day-nav');
+            if (!headerEl || !navEl) return;
+            const h = Math.round(headerEl.getBoundingClientRect().height);
+            if (h > 0) navEl.style.top = `${h}px`;
+        }
+
+        window.addEventListener('resize', syncDayNavTop);
+
+        /* =========================================================
+           4. 行程資料與動態渲染
+           ========================================================= */
+        const DEFAULT_HOTEL = {
+            name: "郴州枝青鄉村渡假村",
+            query: "郴州枝青乡村度假村 湖南省郴州市"
+        };
+        const ITINERARY_DATA = [
+    {
+        day: 1,
+        date: '2026-12-25',
+        weatherLoc: 'yangtianhu',
+        heading: `DAY 1 | 25/12 (五)`,
+        summary: `香港西九龍高鐵 ➔ 郴州西站 ➔ 仰天湖 ➔ 枝青鄉村渡假村`,
+        entries: [
+            {
+                kind: 'item',
+                id: '1-0',
+                timeHtml: `<i class="far fa-clock"></i> 08:07 開車 ➔ 10:37 抵達`,
+                titleHtml: `香港西九龍站 🚄 郴州西站 (G6080)`,
+                bookingCode: `G6080`,
+                descHtml: `<div class="card-desc-stack">
+<div class="desc-line">乘搭高鐵 <b>G6080</b> 班次前往湖南郴州（車程約 2 小時 30 分鐘）。</div>
+<div class="desc-line"><span class="desc-pill-label">乘車資訊</span>香港西九龍站 <b>閘口 6A</b> 上車，08:07 開出，預計 10:37 抵達<b>郴州西站</b>。</div>
+</div>`,
+                alertInnerHtml: `<div class="alert-block-title"><i class="fas fa-exclamation-triangle"></i> 重點提醒</div>
+                                <ul class="alert-list">
+                                    <li><b>必帶證件：</b>請備妥 <span class="kw-hi">回鄉證正本</span>，並預留充足時間辦理一地兩檢過關手續。</li>
+                                    <li><b>集合地點：</b>到達西九龍站後前往 <span class="kw-hi">閘口 6A</span>。</li>
+                                </ul>`,
+                mapQuery: `郴州西站`,
+                mapLabel: `郴州西站導航`
+            },
+            {
+                kind: 'transit',
+                html: `<div class="card-desc-stack">
+<div class="desc-line"><span class="desc-pill-label">全程包車</span>抵達郴州西站後與包車司機會合；往午餐／市區方向約 <b>20–30 分鐘</b>，往仰天湖大草原預計車程約 <b>1.5–2 小時</b>（視乎午餐停靠點及山路狀況）。</div>
+</div>`
+            },
+            {
+                kind: 'item',
+                id: '1-1',
+                timeHtml: `<i class="far fa-clock"></i> 中午`,
+                titleHtml: `午餐（待定）`,
+                bookingCode: ``,
+                descHtml: `<div class="card-desc-stack">
+<div class="desc-line">抵達郴州後由包車司機接送前往餐廳享用午餐（餐廳待定）。</div>
+<div class="desc-line"><span class="desc-pill-label">預計車程</span>郴州西站 ➔ 市區／午餐點約 <b>20–30 分鐘</b>。</div>
+</div>`,
+                alertInnerHtml: ``,
+                mapQuery: ``,
+                mapLabel: ``
+            },
+            {
+                kind: 'item',
+                id: '1-2',
+                timeHtml: `<i class="far fa-clock"></i> 下午`,
+                titleHtml: `仰天湖大草原`,
+                bookingCode: ``,
+                descHtml: `<div class="card-desc-stack">
+<div class="desc-line">前往仰天湖遊覽高山草原風光與拍照打卡。12 月下旬山上氣溫偏低且風大，建議穿著防風保暖衣物。</div>
+<div class="desc-line"><span class="desc-pill-label">預計車程</span>由郴州市區／西站出發約 <b>1.5–2 小時</b>（山路彎多，建議預留緩衝）。</div>
+</div>`,
+                alertInnerHtml: `<div class="alert-block-title"><i class="fas fa-snowflake"></i> 保暖提醒</div>
+                                <ul class="alert-list">
+                                    <li>仰天湖海拔較高，冬季風大偏冷，請備妥 <span class="kw-hi">防風外套、頸巾及手套</span>。</li>
+                                </ul>`,
+                mapQuery: `仰天湖大草原 湖南省郴州市`,
+                mapLabel: `仰天湖導航`
+            },
+            {
+                kind: 'item',
+                id: '1-3',
+                timeHtml: `<i class="far fa-clock"></i> 晚上`,
+                titleHtml: `入住：郴州枝青鄉村渡假村`,
+                bookingCode: ``,
+                descHtml: `<div class="card-desc-stack">
+<div class="desc-line">結束第一日行程，包車返回<b>郴州枝青鄉村渡假村</b>辦理入住及休息。</div>
+<div class="desc-line"><span class="desc-pill-label">預計車程</span>仰天湖 ➔ 枝青鄉村渡假村約 <b>1–1.5 小時</b>（視乎實際下山路線）。</div>
+</div>`,
+                alertInnerHtml: ``,
+                mapQuery: `郴州枝青乡村度假村 湖南省郴州市`,
+                mapLabel: `渡假村導航`
+            }
+        ],
+        hotel: { name: `郴州枝青鄉村渡假村`, query: `郴州枝青乡村度假村 湖南省郴州市` }
+    },
+    {
+        day: 2,
+        date: '2026-12-26',
+        weatherLoc: 'mangshan',
+        heading: `DAY 2 | 26/12 (六)`,
+        summary: `莽山五指峰（東門）一日遊 ➔ 亞朵酒店（五岭大道店）`,
+        entries: [
+            {
+                kind: 'item',
+                id: '2-0',
+                timeHtml: `<i class="far fa-clock"></i> 早上出發`,
+                titleHtml: `莽山五指峰景區（東門）`,
+                bookingCode: ``,
+                descHtml: `<div class="card-desc-stack">
+<div class="desc-line">早上包車從枝青鄉村渡假村出發前往<b>莽山五指峰（東門）</b>，全天遊覽山岳雲海及懸空棧道景觀。</div>
+<div class="desc-line"><span class="desc-pill-label">預計車程</span>由郴州方向前往東門約 <b>1.5–2.5 小時</b>（視乎起點及山區路況，建議提早出發）。</div>
+</div>`,
+                alertInnerHtml: `<div class="alert-block-title"><i class="fas fa-mountain"></i> 登山提醒</div>
+                                <ul class="alert-list">
+                                    <li>山區溫差大且可能起霧結霜，請穿著 <span class="kw-hi">防滑鞋</span> 及保暖層衣物。</li>
+                                </ul>`,
+                mapQuery: `莽山五指峰景区东门 湖南省郴州市`,
+                mapLabel: `莽山五指峰(東門)導航`
+            },
+            {
+                kind: 'transit',
+                html: `<div class="card-desc-stack">
+<div class="desc-line"><span class="desc-pill-label">包車移動</span>遊覽結束後由司機接送返回郴州市區（預計車程約 <b>1.5–2.5 小時</b>），入住亞朵酒店。</div>
+</div>`
+            },
+            {
+                kind: 'item',
+                id: '2-1',
+                timeHtml: `<i class="far fa-clock"></i> 晚上`,
+                titleHtml: `入住：亞朵酒店（郴州市政府五岭大道店）`,
+                bookingCode: ``,
+                descHtml: `返回郴州市區入住<b>亞朵酒店（郴州市政府五岭大道店）</b>一晚。`,
+                alertInnerHtml: ``,
+                mapQuery: `亚朵酒店 郴州市政府五岭大道店`,
+                mapLabel: `亞朵酒店導航`
+            }
+        ],
+        hotel: { name: `亞朵酒店（郴州市政府五岭大道店）`, query: `亚朵酒店 郴州市政府五岭大道店` }
+    },
+    {
+        day: 3,
+        date: '2026-12-27',
+        weatherLoc: 'xiaodongjiang',
+        heading: `DAY 3 | 27/12 (日)`,
+        summary: `小東江湖 ➔ 高椅岭 ➔ 郴州西站 G903 返港`,
+        entries: [
+            {
+                kind: 'item',
+                id: '3-0',
+                timeHtml: `<i class="far fa-clock"></i> 上午`,
+                titleHtml: `小東江湖`,
+                bookingCode: ``,
+                descHtml: `<div class="card-desc-stack">
+<div class="desc-line">包車前往<b>小東江湖</b>欣賞湖光山色與霧漫小東江景致。</div>
+<div class="desc-line"><span class="desc-pill-label">預計車程</span>由郴州市區／五岭大道出發約 <b>45–60 分鐘</b>。</div>
+</div>`,
+                alertInnerHtml: ``,
+                mapQuery: `小东江景区 湖南省郴州市`,
+                mapLabel: `小東江湖導航`
+            },
+            {
+                kind: 'transit',
+                html: `<div class="card-desc-stack">
+<div class="desc-line"><span class="desc-pill-label">包車移動</span>遊覽完小東江湖後，乘包車前往高椅岭（預計車程約 <b>30–50 分鐘</b>）。</div>
+</div>`
+            },
+            {
+                kind: 'item',
+                id: '3-1',
+                timeHtml: `<i class="far fa-clock"></i> 下午`,
+                titleHtml: `高椅岭風景區`,
+                bookingCode: ``,
+                descHtml: `<div class="card-desc-stack">
+<div class="desc-line">前往<b>高椅岭</b>觀賞丹霞地貌與奇峰碧水。記得預留充足車程時間返回郴州西站。</div>
+<div class="desc-line"><span class="desc-pill-label">預計車程</span>小東江 ➔ 高椅岭約 <b>30–50 分鐘</b>；高椅岭 ➔ 郴州西站約 <b>45–60 分鐘</b>。</div>
+</div>`,
+                alertInnerHtml: `<div class="alert-block-title"><i class="fas fa-clock"></i> 回程時間提醒</div>
+                                <ul class="alert-list">
+                                    <li>回程高鐵為 <span class="kw-hi">19:45 郴州西站</span> 開出，建議最遲於 <span class="kw-hi">18:15–18:30</span> 左右由高椅岭出發。</li>
+                                </ul>`,
+                mapQuery: `高椅岭旅游区 湖南省郴州市`,
+                mapLabel: `高椅岭導航`
+            },
+            {
+                kind: 'item',
+                id: '3-2',
+                timeHtml: `<i class="far fa-clock"></i> 19:45 開車 ➔ 22:01 抵達`,
+                titleHtml: `郴州西站 🚄 香港西九龍站 (G903)`,
+                bookingCode: `G903`,
+                descHtml: `<div class="card-desc-stack">
+<div class="desc-line">於<b>郴州西站</b>乘搭高鐵 <b>G903</b> 班次返回香港（車程約 2 小時 16 分鐘）。</div>
+<div class="desc-line"><span class="desc-pill-label">返港時間</span>19:45 郴州西站開出，預計 22:01 抵達<b>香港西九龍站</b>。</div>
+</div>`,
+                alertInnerHtml: ``,
+                mapQuery: `郴州西站`,
+                mapLabel: `郴州西站導航`
+            }
+        ],
+        hotel: { name: `亞朵酒店（郴州市政府五岭大道店）`, query: `亚朵酒店 郴州市政府五岭大道店` }
+    }
+];
+
+        function resolveHotelForDay(dayNum) {
+            const targetDay = Math.max(1, parseInt(dayNum, 10) || 1);
+            let resolved = null;
+            for (const dObj of ITINERARY_DATA) {
+                const dNum = parseInt(dObj.day, 10);
+                if (dNum > targetDay) break;
+                if (dObj.hotel && (dObj.hotel.query || dObj.hotel.name)) {
+                    resolved = {
+                        name: (dObj.hotel.name || dObj.hotel.query || DEFAULT_HOTEL.name).trim(),
+                        query: (dObj.hotel.query || dObj.hotel.name || DEFAULT_HOTEL.query).trim()
+                    };
+                }
+            }
+            return resolved || { ...DEFAULT_HOTEL };
+        }
+
+        function syncHotelHomeButton(dayNum) {
+            const activeDay = dayNum || getSavedSelectedDay();
+            const hotel = resolveHotelForDay(activeDay);
+            const btn = document.getElementById('hotelHomeBtn');
+            const label = document.getElementById('hotelHomeLabel');
+            if (btn) {
+                btn.title = `導航回飯店：${hotel.name}`;
+                btn.setAttribute('aria-label', `導航回飯店：${hotel.name}`);
+            }
+            if (label) label.textContent = '回飯店';
+        }
+
+        function navigateToDayHotel() {
+            const hotel = resolveHotelForDay(getSavedSelectedDay());
+            const mapUrl = buildProviderMapUrl(hotel.query, getEffectiveMapProvider(), {
+                directions: true,
+                travelMode: 'transit'
+            });
+            window.open(mapUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function buildMapAnchorHtml(query, label, extraClass = 'btn-map', iconHtml = '<i class="fas fa-map-marker-alt"></i> ') {
+            const qAttr = escapeHtmlAttr(query || '');
+            const hrefVal = escapeHtmlAttr(buildProviderMapUrl(query || '', getEffectiveMapProvider()));
+            return `<a data-map-query="${qAttr}" href="${hrefVal}" target="_blank" rel="noopener noreferrer" class="${extraClass}">${iconHtml}${label}</a>`;
+        }
+
+        function hydrateDynamicMapBadges(containerEl) {
+            if (!containerEl) return;
+            containerEl.querySelectorAll('span.mrt-badge[data-map-query]').forEach(span => {
+                const q = span.getAttribute('data-map-query') || '';
+                const a = document.createElement('a');
+                a.className = span.className;
+                a.setAttribute('data-map-query', q);
+                a.setAttribute('href', buildProviderMapUrl(q, getEffectiveMapProvider()));
+                a.setAttribute('target', '_blank');
+                a.setAttribute('rel', 'noopener noreferrer');
+                a.innerHTML = span.innerHTML;
+                span.replaceWith(a);
+            });
+        }
+
+        function renderItineraryFromData() {
+            const container = document.getElementById('itineraryContainer');
+            if (!container) return;
+            const activeDay = getSavedSelectedDay();
+            const frag = document.createDocumentFragment();
+
+            ITINERARY_DATA.forEach(dayObj => {
+                const sec = document.createElement('div');
+                sec.className = `day-section${dayObj.day === activeDay ? ' active' : ''}`;
+                sec.id = `daySection-${dayObj.day}`;
+                sec.setAttribute('data-date', dayObj.date);
+                sec.setAttribute('data-weather-loc', dayObj.weatherLoc);
+
+                const timelineHtml = dayObj.entries.map(entry => {
+                    if (entry.kind === 'transit') {
+                        return `<div class="transit-time-block">${entry.html}</div>`;
+                    }
+                    const bookingHtml = entry.bookingCode
+                        ? `<div><span class="booking-pill" onclick="copyBooking('${escapeHtmlAttr(entry.bookingCode)}')"><i class="fas fa-ticket-alt"></i> 預約編號：<code>${escapeHtmlAttr(entry.bookingCode)}</code> <i class="far fa-copy ms-1"></i></span></div>`
+                        : '';
+                    const alertHtml = entry.alertInnerHtml
+                        ? `<div class="alert-block">${entry.alertInnerHtml}</div>`
+                        : '';
+                    const mapBtnHtml = entry.mapQuery
+                        ? buildMapAnchorHtml(entry.mapQuery, entry.mapLabel, 'btn-map', '<i class="fas fa-map-marker-alt"></i> ')
+                        : '';
+                    const actionsHtml = mapBtnHtml
+                        ? `<div class="card-actions">${mapBtnHtml}</div>`
+                        : '';
+
+                    return `
+                        <div class="timeline-item" id="item-${escapeHtmlAttr(entry.id)}">
+                            <div class="timeline-badge"></div>
+                            <div class="card-custom">
+                                <span class="time-tag">${entry.timeHtml}</span>
+                                <h3 class="card-title">${entry.titleHtml}</h3>
+                                ${bookingHtml}
+                                <div class="card-desc">${entry.descHtml}</div>
+                                ${alertHtml}
+                                ${actionsHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                sec.innerHTML = `
+                    <div class="day-title-box">
+                        <div class="day-title-header">
+                            <h2>${dayObj.heading}</h2>
+                            <div class="weather-box">
+                                <div class="weather-badge-row">
+                                    <span class="weather-cond-tag" id="weather-cond-${dayObj.date}">載入中</span>
+                                    <div class="weather-badge" id="weather-${dayObj.date}"><i class="fas fa-cloud-sun"></i> --°C</div>
+                                </div>
+                                <span class="weather-note" id="weather-note-${dayObj.date}">郴州 · Open-Meteo</span>
+                            </div>
+                        </div>
+                        <p>${dayObj.summary}</p>
+                    </div>
+                    <div class="timeline">${timelineHtml}</div>
+                `;
+                hydrateDynamicMapBadges(sec);
+                frag.appendChild(sec);
+            });
+
+            container.innerHTML = '';
+            container.appendChild(frag);
+        }
+
+        function checkIconFontFallback() {
+            try {
+                const probe = document.createElement('i');
+                probe.className = 'fas fa-bed';
+                probe.style.position = 'absolute';
+                probe.style.left = '-9999px';
+                probe.style.visibility = 'hidden';
+                document.body.appendChild(probe);
+                const fontFamily = window.getComputedStyle(probe).getPropertyValue('font-family') || '';
+                document.body.removeChild(probe);
+                if (!/font awesome/i.test(fontFamily)) {
+                    const hotelIcon = document.getElementById('hotelHomeIcon');
+                    if (hotelIcon && !hotelIcon.dataset.svgFallback) {
+                        hotelIcon.dataset.svgFallback = '1';
+                        hotelIcon.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-1px;" aria-hidden="true"><path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/></svg>';
+                    }
+                }
+            } catch (e) {}
+        }
+
+        /* =========================================================
+           5. 全域事件監聽與啟動初始化
+           ========================================================= */
+        window.addEventListener('online', () => {
+            checkIconFontFallback();
+            fetchRealtimeWeather();
+        });
+
+        window.addEventListener('storage', (e) => {
+            if (!e || !e.key) return;
+            if (e.key === STORAGE_KEYS.themeMode) {
+                if (e.newValue === 'dark' || e.newValue === 'light') applyThemeMode(e.newValue);
+            } else if (e.key === STORAGE_KEYS.mapProvider) {
+                refreshAllMapLinks();
+            } else if (e.key === STORAGE_KEYS.selectedDay) {
+                const d = parseInt(e.newValue || '1', 10);
+                if (!Number.isNaN(d)) switchDay(d);
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderItineraryFromData();
+            renderDayNavButtons();
+            refreshAllMapLinks();
+            syncHotelHomeButton();
+            syncDayNavTop();
+            checkIconFontFallback();
+            const savedTheme = localStorage.getItem(STORAGE_KEYS.themeMode);
+            if (savedTheme === 'dark' || savedTheme === 'light') applyThemeMode(savedTheme);
+            fetchRealtimeWeather();
+            if ('requestIdleCallback' in window) {
+                requestIdleCallback(() => preloadExpenseIframe(), { timeout: 1200 });
+            } else {
+                setTimeout(preloadExpenseIframe, 400);
+            }
+        });
+    </script>
+</body>
+</html>
