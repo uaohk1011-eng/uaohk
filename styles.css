@@ -998,3 +998,24 @@
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
 }
+
+
+/* ================= 手機／觸控裝置：防止點擊輸入框自動放大 ================= */
+@media (hover: none) and (pointer: coarse) {
+    .inline-input,
+    .inline-select,
+    .form-control,
+    .form-select,
+    .input-group-text,
+    .operator-identity-select,
+    .overview-member-select {
+        font-size: 16px !important;
+    }
+
+    .expense-edit-panel .inline-input,
+    .expense-edit-panel .inline-select {
+        height: auto !important;
+        min-height: 38px;
+        line-height: 1.25;
+    }
+}
